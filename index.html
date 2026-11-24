@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1320">
+<meta name="theme-color" content="#090E22">
 <meta name="description" content="Compras, depósitos, facturas, SCOP y comparativo de precios de combustible.">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -221,6 +221,171 @@ details summary{cursor:pointer}
   .card{padding:14px}
 }
 @media (prefers-reduced-motion: reduce){.side{transition:none}}
+
+/* =====================================================================
+   TEMA "ANDES VIVO" (v11) — solo diseño, no cambia lógica ni datos.
+   Base nocturna + degradados vivos + franja andina con los 4 colores de producto.
+   Premium #C9A7FF · Regular #FF5C8A · Diésel #FFB020 · GLP #3EC5FF
+   ===================================================================== */
+@media screen{
+:root{
+  --bg:#090E22; --surface:#121A36; --surface2:#1E2A55; --soft:#18224A; --line:#2A3768;
+  --ink:#F1F4FF; --muted:#AEB9DA;
+  --accent:#FFB020; --pink:#FF5C8A; --violet:#C9A7FF; --glp:#3EC5FF;
+  --ok:#4AE3A0; --warn:#FFD166; --bad:#FF7A93;
+  --grad:linear-gradient(120deg,#FFB020 0%,#FF5C8A 45%,#C9A7FF 75%,#3EC5FF 100%);
+  --andes:linear-gradient(90deg,#C9A7FF 0 25%,#FF5C8A 25% 50%,#FFB020 50% 75%,#3EC5FF 75% 100%);
+  --glass:rgba(18,26,54,.78);
+  --r:18px;
+}
+body{
+  background:
+    radial-gradient(900px 520px at -8% -10%,rgba(255,176,32,.16),transparent 60%),
+    radial-gradient(800px 600px at 108% 8%,rgba(201,167,255,.16),transparent 60%),
+    radial-gradient(900px 700px at 70% 115%,rgba(62,197,255,.14),transparent 60%),
+    radial-gradient(600px 500px at 15% 95%,rgba(255,92,138,.10),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+/* Franja andina superior (PC y celular) */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;background:var(--andes);z-index:70;pointer-events:none}
+
+/* ---------- Menú lateral ---------- */
+.side{background:linear-gradient(180deg,rgba(14,20,44,.96),rgba(9,14,34,.96));border-right:1px solid var(--line)}
+.side::after{content:"";display:block;height:14px;margin:4px 6px 0;opacity:.55;flex:none;
+  background:
+    linear-gradient(135deg,transparent 50%,var(--side-z,#2A3768) 50%) 0 0/14px 14px,
+    linear-gradient(225deg,transparent 50%,var(--side-z,#2A3768) 50%) 0 0/14px 14px}
+.brand{padding:4px 6px 14px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--grad);box-shadow:0 8px 22px rgba(255,92,138,.35),inset 0 0 0 1px rgba(255,255,255,.25)}
+#brandName{font-size:15px;line-height:1.25;background:linear-gradient(90deg,#fff,#FFD9A0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a{--c:var(--accent);position:relative;transition:background .15s,color .15s,transform .15s}
+.nav a svg{stroke:var(--c);opacity:.9}
+.nav a:hover{background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink);transform:translateX(2px)}
+.nav a.on{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,var(--c) 6%,transparent));color:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}
+.nav a.on::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--c);box-shadow:0 0 12px var(--c)}
+.nav a.on svg{stroke:var(--c);opacity:1}
+.nav a[href="#resumen"]{--c:#FFB020}
+.nav a[href="#comparar"]{--c:#4AE3A0}
+.nav a[href="#nueva"]{--c:#FF5C8A}
+.nav a[href="#compras"]{--c:#FF9F43}
+.nav a[href="#depositos"]{--c:#3EC5FF}
+.nav a[href="#facturas"]{--c:#C9A7FF}
+.nav a[href="#ventas"]{--c:#22D3EE}
+.nav a[href="#reportes"]{--c:#FACC15}
+.nav a[href="#portales"]{--c:#F472B6}
+.nav a[href="#proveedores"]{--c:#A3E635}
+.nav a[href="#unidades"]{--c:#FB923C}
+.nav a[href="#empresa"]{--c:#93C5FD}
+.nav a[href="#respaldo"]{--c:#5EEAD4}
+.nav .sep{color:#7F8BB8;font-weight:700;letter-spacing:.14em}
+.badge{background:var(--pink);color:#fff;box-shadow:0 0 10px rgba(255,92,138,.6)}
+.status{background:linear-gradient(135deg,rgba(62,197,255,.14),rgba(201,167,255,.12));border:1px solid var(--line)}
+
+/* ---------- Encabezado de cada pantalla ---------- */
+.head{position:relative;padding-bottom:14px}
+.head::after{content:"";position:absolute;left:0;bottom:0;width:min(220px,50%);height:4px;border-radius:4px;background:var(--andes)}
+.head h2{font-size:27px;background:linear-gradient(90deg,#FFFFFF 0%,#FFE2B0 60%,#FFC2D4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Tarjetas ---------- */
+.card{background:linear-gradient(180deg,rgba(30,42,85,.55),rgba(18,26,54,.85));border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.card:hover,.card.kpi:hover{transform:translateY(-2px);border-color:#3B4C8C;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card.kpi{position:relative;overflow:hidden}
+.card.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad);opacity:.9}
+.card.kpi::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,32,.16),transparent 70%);pointer-events:none}
+.g4>.card.kpi:nth-child(4n+2)::after{background:radial-gradient(circle,rgba(255,92,138,.18),transparent 70%)}
+.g4>.card.kpi:nth-child(4n+3)::after{background:radial-gradient(circle,rgba(62,197,255,.18),transparent 70%)}
+.g4>.card.kpi:nth-child(4n)::after{background:radial-gradient(circle,rgba(201,167,255,.18),transparent 70%)}
+.big{color:#fff}
+.card.kpi:has(.dot[style*="#C9A7FF"])::before{background:#C9A7FF}
+.card.kpi:has(.dot[style*="#C9A7FF"])::after{background:radial-gradient(circle,rgba(201,167,255,.22),transparent 70%)}
+.card.kpi:has(.dot[style*="#FF5C8A"])::before{background:#FF5C8A}
+.card.kpi:has(.dot[style*="#FF5C8A"])::after{background:radial-gradient(circle,rgba(255,92,138,.22),transparent 70%)}
+.card.kpi:has(.dot[style*="#FFB020"])::before{background:#FFB020}
+.card.kpi:has(.dot[style*="#FFB020"])::after{background:radial-gradient(circle,rgba(255,176,32,.22),transparent 70%)}
+.card.kpi:has(.dot[style*="#3EC5FF"])::before{background:#3EC5FF}
+.card.kpi:has(.dot[style*="#3EC5FF"])::after{background:radial-gradient(circle,rgba(62,197,255,.22),transparent 70%)}
+.card.kpi:has(.dot[style*="--ok"])::before{background:#4AE3A0}
+.dot{box-shadow:0 0 10px currentColor}
+.saldo,.portal{border-top-width:4px}
+.saldo.liq{box-shadow:0 -6px 24px -12px rgba(255,176,32,.6),0 10px 30px rgba(0,0,0,.25)}
+.saldo.glp{box-shadow:0 -6px 24px -12px rgba(62,197,255,.6),0 10px 30px rgba(0,0,0,.25)}
+.comp,.pcard,.opt{background:rgba(24,34,74,.7)}
+.opt.best{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset,0 0 22px -6px rgba(74,227,160,.55);background:linear-gradient(90deg,rgba(74,227,160,.12),rgba(24,34,74,.7))}
+.pbar,.track{background:#223062}
+.pill{background:color-mix(in srgb,currentColor 12%,transparent)}
+
+/* ---------- Botones ---------- */
+.btn{border-color:#34437A;background:rgba(30,42,85,.45);transition:transform .12s,filter .12s,background .12s}
+.btn:hover{border-color:#5566A8;background:rgba(46,60,118,.6)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(120deg,#FFB020,#FF7A59 55%,#FF5C8A);border-color:transparent;color:#1A0F05;box-shadow:0 8px 20px -6px rgba(255,122,89,.65)}
+.btn.pri:hover{filter:brightness(1.08) saturate(1.1)}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.danger{color:var(--bad);border-color:rgba(255,122,147,.35)}
+
+/* ---------- Formularios ---------- */
+input,select,textarea{background:rgba(9,14,34,.85);border-color:#2E3B70;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,176,32,.22)}
+label.f{color:#BFC8E6}
+.drop{border-color:#3A4A86;background:rgba(24,34,74,.35)}
+.drop.over{border-color:var(--accent);background:rgba(255,176,32,.08)}
+
+/* ---------- Tablas ---------- */
+.tablewrap{background:rgba(18,26,54,.85);border-color:var(--line);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+th{background:linear-gradient(90deg,rgba(255,176,32,.14),rgba(201,167,255,.12),rgba(62,197,255,.12));color:#D6DCF5}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(62,197,255,.06)}
+
+/* ---------- Alertas, modales, avisos ---------- */
+.alert{background:rgba(24,34,74,.75);border-left:3px solid var(--warn)}
+.alert.bad{border-left-color:var(--pink);background:linear-gradient(90deg,rgba(255,92,138,.12),rgba(24,34,74,.75))}
+.alert.ok{border-left-color:var(--ok)}
+.modal-bg{background:rgba(4,7,20,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal{background:linear-gradient(180deg,#18224A,#111936);border-color:#33427A;box-shadow:0 30px 80px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.modal::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--andes)}
+.toast{background:var(--grad);color:#14081A;box-shadow:0 12px 30px rgba(255,92,138,.4)}
+.copyline{background:rgba(24,34,74,.8)}
+
+
+/* ---------- v12: pantalla de bloqueo con PIN ---------- */
+body.locked .app,body.locked .tabbar,body.locked #modalRoot,body.locked .modal-bg,body.locked .scrim{display:none!important}
+#lock{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(700px 500px at 20% 0%,rgba(255,176,32,.22),transparent 60%),radial-gradient(700px 500px at 90% 100%,rgba(62,197,255,.2),transparent 60%),#090E22}
+#lock .box{width:min(360px,100%);display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+#lock .logo{width:64px;height:64px;border-radius:20px}
+#lock h2{font-size:20px}
+#lock input{font-family:var(--f-mono);font-size:28px;letter-spacing:.5em;text-align:center;padding:12px;max-width:240px}
+#lock .btn{width:100%;max-width:240px;justify-content:center}
+#lock .msg{min-height:20px;font-size:13px}
+/* ---------- v13: accesos rápidos, dictado, Osinergmin ---------- */
+.nav a[href="#osinergmin"]{--c:#4AE3A0}
+.quick{gap:12px}
+.qrow{display:flex;flex-wrap:wrap;gap:10px}
+.qa{--c:#FFB020;flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:14px;font-weight:700;text-decoration:none;color:#fff;text-align:center;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent),color-mix(in srgb,var(--c) 10%,transparent));border:1px solid color-mix(in srgb,var(--c) 60%,transparent);transition:transform .12s,box-shadow .12s}
+.qa:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px var(--c)}
+.qinfo{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);align-items:center} .qinfo b{color:var(--ink)}
+.mic{width:14px;height:14px;border-radius:50%;background:#56628f;display:inline-block;flex:none}
+.mic.on{background:#FF5C8A;animation:micp 1.2s infinite}
+@keyframes micp{0%{box-shadow:0 0 0 0 rgba(255,92,138,.7)}100%{box-shadow:0 0 0 14px rgba(255,92,138,0)}}
+@media (prefers-reduced-motion: reduce){.mic.on{animation:none}}
+pre.rep{white-space:pre-wrap;margin:0;background:rgba(9,14,34,.85);border:1px solid var(--line);border-radius:12px;padding:14px;font:13px/1.6 var(--f-mono);color:var(--ink)}
+/* ---------- Celular ---------- */
+@media (max-width:860px){
+  .main{padding-top:calc(20px + env(safe-area-inset-top))}
+  .head h2{font-size:23px}
+  .tabbar{background:rgba(14,20,44,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-top:0;box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+  .tabbar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--andes)}
+  .tabbar a,.tabbar button{border-radius:14px;margin:0 2px;transition:background .15s,color .15s}
+  .tabbar .on{color:#fff;background:linear-gradient(180deg,rgba(255,176,32,.22),rgba(255,92,138,.10))}
+  .tabbar .on svg{stroke:var(--accent)}
+  .tabbar .fab{background:none!important}
+  .tabbar .fab span.c{width:56px;height:56px;border-radius:20px;margin-top:-26px;background:var(--grad);box-shadow:0 10px 24px rgba(255,92,138,.5),0 0 0 4px rgba(9,14,34,.95)}
+  .side{background:linear-gradient(180deg,#121A3A,#090E22)}
+  .card{border-radius:16px}
+}
+@media (prefers-reduced-motion: reduce){.card,.btn,.nav a{transition:none}a.card:hover,.card.kpi:hover{transform:none}}
 }
 </style>
 </head>
@@ -424,7 +589,8 @@ let saveTimer=null;
 async function persist(){
   const snap=snapshot(); localSaved=snap.guardado;
   await idbPut("kv","data",snap); await idbPut("kv","localSaved",localSaved);
-  clearTimeout(saveTimer); saveTimer=setTimeout(writeDataFile,800);
+  /* v12: cambios pendientes de subir = marca sí/no (antes se comparaban horas de equipos distintos) */
+  cloudSeq++; if(cloudOn()){ cloudPend=true; await idbPut("kv","cloudPend",true); }
   scheduleCloud();
   paintStatus();
 }
@@ -439,102 +605,26 @@ async function upd(col,id,patch){ const r=S[col].find(x=>x.id===id); if(!r) retu
 async function remove(col,id){ S[col]=S[col].filter(x=>x.id!==id); await persist(); requestRender(); }
 async function storeFile(file){ const id="f_"+genId(); await idbPut("files",id,{name:file.name, type:file.type, blob:file, fecha:new Date().toISOString()}); return id; }
 async function openFile(id){
-  try{ let f=await idbGet("files",id); if(!f){ f=await folderFile(id); if(!f) f=await cloudFile(id); if(f) await idbPut("files",id,{...f, type:f.blob.type, fecha:new Date().toISOString()}); } if(!f){ toast("El archivo no está en este equipo (quizá se restauró una copia sin adjuntos)."); return; }
+  try{ let f=await idbGet("files",id); if(!f){ f=await cloudFile(id); if(f) await idbPut("files",id,{...f, type:f.blob.type, fecha:new Date().toISOString()}); } if(!f){ toast("El archivo no está en este equipo (quizá se restauró una copia sin adjuntos)."); return; }
     const url=URL.createObjectURL(f.blob); const w=window.open(url,"_blank"); if(!w){ const a=document.createElement("a"); a.href=url; a.download=f.name||"archivo"; a.click(); } setTimeout(()=>URL.revokeObjectURL(url),60000);
   }catch(e){ toast("No se pudo abrir el archivo."); }
 }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-file]"); if(b){ e.preventDefault(); e.stopPropagation(); openFile(b.dataset.file); } });
 const fileLink=(id,txt="Ver")=> id?`<button class="btn sm ghost" data-file="${esc(id)}">${txt}</button>`:"—";
 
-/* Carpeta de datos sincronizada (Chrome/Edge): datos + comprobantes, ideal dentro de Google Drive u OneDrive */
-const DATA_NAME="control-combustible-datos.json", ADJ_DIR="comprobantes";
-async function hasPerm(){ try{ return !!dirHandle && (await dirHandle.queryPermission({mode:"readwrite"}))==="granted"; }catch(_){ return false; } }
-async function readFolderData(){ try{ const fh=await dirHandle.getFileHandle(DATA_NAME); return JSON.parse(await (await fh.getFile()).text()); }catch(_){ return null; } }
-const adjDir=()=>dirHandle.getDirectoryHandle(ADJ_DIR,{create:true});
-const adjName=(id,name)=>id+"__"+String(name||"archivo").replace(/[\\/:*?"<>|]/g,"_");
-async function syncAttachmentsOut(){
-  const d=await adjDir(); const have=new Set(); for await (const [n] of d.entries()) have.add(n.split("__")[0]);
-  for(const id of await idbKeys("files")){ if(have.has(id)) continue; const f=await idbGet("files",id); if(!f) continue;
-    const fh=await d.getFileHandle(adjName(id,f.name),{create:true}); const w=await fh.createWritable(); await w.write(f.blob); await w.close(); }
-}
-async function syncAttachmentsIn(){
-  const d=await adjDir(); const have=new Set(await idbKeys("files"));
-  for await (const [n,h] of d.entries()){ if(h.kind!=="file") continue; const id=n.split("__")[0]; if(have.has(id)) continue;
-    const file=await h.getFile(); await idbPut("files",id,{name:n.slice(id.length+2), type:file.type, blob:file, fecha:new Date().toISOString()}); }
-}
-async function folderFile(id){ try{ if(!(await hasPerm())) return null; const d=await adjDir(); for await (const [n,h] of d.entries()) if(n.startsWith(id+"__")) return {name:n.slice(id.length+2), blob:await h.getFile()}; }catch(_){} return null; }
-async function loadFromFolder(remote){
-  lastFileSave=remote.guardado||""; await idbPut("kv","lastFileSave",lastFileSave);
-  S.empresa=remote.empresa||{}; S.portales=remote.portales||{}; COLS.forEach(c=>S[c]=Array.isArray(remote[c])?remote[c]:[]);
-  migrar(); localSaved=lastFileSave; await idbPut("kv","data",{...snapshot(), guardado:lastFileSave}); await idbPut("kv","localSaved",localSaved);
-  try{ await syncAttachmentsIn(); }catch(_){}
-  paintBrand(); render();
-}
-async function writeDataFile(force){
-  if(!dirHandle || syncing) return;
-  if(!(await hasPerm())){ fileNeedsPerm=true; paintStatus(); return; }
-  syncing=true;
-  try{
-    const remote=await readFolderData();
-    if(!force && remote && remote.guardado && remote.guardado!==lastFileSave && remote.guardado>(lastFileSave||"")){ syncing=false; return syncFromFolder(); }
-    const snap=snapshot();
-    const fh=await dirHandle.getFileHandle(DATA_NAME,{create:true}); const w=await fh.createWritable(); await w.write(JSON.stringify(snap)); await w.close();
-    lastFileSave=snap.guardado; await idbPut("kv","lastFileSave",lastFileSave);
-    await syncAttachmentsOut();
-    fileNeedsPerm=false;
-  }catch(e){ fileNeedsPerm=!(await hasPerm()); if(!fileNeedsPerm) toast("No se pudo escribir en la carpeta de datos: "+(e&&e.message||e)); }
-  syncing=false; paintStatus();
-}
-/* Decide qué datos valen: los de la carpeta (otra PC) o los de este equipo */
-async function syncFromFolder(){
-  if(!dirHandle || !(await hasPerm()) || syncing) return;
-  const remote=await readFolderData();
-  const localHas = COLS.some(c=>S[c].length) || !!S.empresa.ruc;
-  if(!remote || remote.app!=="control-combustible"){ return writeDataFile(true); }
-  const remoteChanged = remote.guardado && remote.guardado!==lastFileSave && remote.guardado>(lastFileSave||"");
-  const localChanged = localSaved && localSaved>(lastFileSave||"");
-  if(!localHas){ await loadFromFolder(remote); toast("Datos cargados desde la carpeta."); return; }
-  if(remoteChanged && !localChanged){ await loadFromFolder(remote); toast("Datos actualizados con los cambios hechos en otra PC."); return; }
-  if(remoteChanged && localChanged){
-    choiceBox(`La carpeta tiene cambios de otra PC (${new Date(remote.guardado).toLocaleString("es-PE")}) y este equipo también tiene cambios sin subir (${new Date(localSaved).toLocaleString("es-PE")}). ¿Cuáles quieres conservar?`,
-      [{t:"Usar los de la carpeta", pri:true, fn:async()=>{ await loadFromFolder(remote); toast("Se cargaron los datos de la carpeta."); }},
-       {t:"Usar los de este equipo", fn:async()=>{ await writeDataFile(true); toast("Se guardaron en la carpeta los datos de este equipo."); }}]);
-    return;
-  }
-  if(localChanged) return writeDataFile();
-  try{ await syncAttachmentsIn(); }catch(_){}
-  paintStatus();
-}
-async function linkFolder(){
-  if(!window.showDirectoryPicker){ toast("Tu navegador no permite elegir una carpeta. Usa Google Chrome o Microsoft Edge."); return; }
-  try{
-    dirHandle=await showDirectoryPicker({id:"ccc-datos", mode:"readwrite", startIn:"documents"});
-    await idbPut("kv","dirHandle",dirHandle); lastFileSave=""; await idbPut("kv","lastFileSave","");
-    fileNeedsPerm=false;
-    const remote=await readFolderData();
-    const localHas = COLS.some(c=>S[c].length) || !!S.empresa.ruc;
-    if(remote && remote.app==="control-combustible" && localHas){
-      choiceBox(`Esa carpeta ya tiene datos guardados el ${new Date(remote.guardado).toLocaleString("es-PE")}. ¿Qué hacemos?`,
-        [{t:"Cargar los datos de la carpeta", pri:true, fn:async()=>{ await loadFromFolder(remote); toast("Datos cargados desde la carpeta."); }},
-         {t:"Reemplazarlos con los de este equipo", fn:async()=>{ await writeDataFile(true); toast("Carpeta vinculada y actualizada."); }}]);
-    } else if(remote && remote.app==="control-combustible"){ await loadFromFolder(remote); toast("Datos cargados desde la carpeta."); }
-    else { await writeDataFile(true); toast("Carpeta vinculada: cada cambio se guardará ahí."); }
-    render();
-  }catch(e){ if(e&&e.name!=="AbortError") toast("No se pudo vincular la carpeta."); }
-}
-async function reconnectFile(){ if(!dirHandle) return; try{ if((await dirHandle.requestPermission({mode:"readwrite"}))==="granted"){ fileNeedsPerm=false; await syncFromFolder(); paintStatus(); render(); } }catch(_){ toast("No se pudo reconectar la carpeta."); } }
-async function unlinkFile(){ dirHandle=null; fileNeedsPerm=false; await idbDel("kv","dirHandle"); render(); }
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && !modalOpen){ if(dirHandle) syncFromFolder(); if(typeof syncCloud==="function") syncCloud(false); } });
+/* v12: se retiró la sincronización por carpeta; la sincronización es solo con la nube propia de Google. */
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && !modalOpen && typeof syncCloud==="function") syncCloud(false); });
 function paintStatus(){
   const el=$("#dbStatus"); if(!el) return;
   let t="Datos guardados en este equipo.";
-  if(cloudOn()) t = cloudState==="sync" ? '<span class="spinner"></span> Sincronizando con tu nube…' : cloudState==="error" ? `<span class="p-bad">No se pudo sincronizar.</span> <a href="#respaldo">Revisar</a>` : cloudState==="offline" ? "Sin internet: los cambios se guardan aquí y se subirán luego." : `${ic("cloud","#4ADE80",14)} Sincronizado con tu nube${lastCloudSave?" · "+new Date(lastCloudSave).toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit"}):""}`;
-  else if(dirHandle) t = fileNeedsPerm ? '<button class="btn sm pri" id="recon">Conectar carpeta de datos</button><br>Haz clic para guardar en tu carpeta sincronizada.' : `Sincronizado con la carpeta <b>${esc(dirHandle.name)}</b>${lastFileSave?" · "+new Date(lastFileSave).toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit"}):""}`;
-  const ref = [lastBackup, (dirHandle&&!fileNeedsPerm)?lastFileSave:"", cloudOn()?lastCloudSave:""].filter(Boolean).sort().pop()||"";
+  if(cloudOn()) t = cloudState==="sync" ? '<span class="spinner"></span> Sincronizando con tu nube…' : cloudState==="error" ? `<span class="p-bad">No se pudo sincronizar.</span> <a href="#respaldo">Revisar</a>` : cloudState==="offline" ? "Sin internet: los cambios se guardan aquí y se subirán luego." : cloudPend ? `<span class="p-warn">Cambios guardados aquí, por subir a tu nube.</span>` : `${ic("cloud","#4ADE80",14)} Sincronizado con tu nube${lastCloudSave?" · "+new Date(lastCloudSave).toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit"}):""}`;
+  if(cloudOn() && adjPend) t+=`<br><a href="#respaldo" class="p-warn">${adjPend} comprobante(s) sin subir a la nube</a>`;
+  const ref = [lastBackup, cloudOn()&&!cloudPend?lastCloudSave:""].filter(Boolean).sort().pop()||"";
   const dias = ref ? daysBetween(ref.slice(0,10), today()) : null;
   if(dias===null || dias>7) t+=`<br><a href="#respaldo">${dias===null?"Aún no hay copia de seguridad":"Última copia hace "+dias+" días"}</a>`;
   if(!isStandalone() && (installEvt || isIOS() || location.protocol!=="file:")) t+=`<br><button class="btn sm" id="instBtn" style="margin-top:8px">${ic("install","currentColor",15)}Instalar app</button>`;
-  el.innerHTML=t; const b=$("#recon"); b&&b.addEventListener("click",reconnectFile);
+  if(pinCfg) t+=`<br><button class="btn sm" id="lockBtn" style="margin-top:8px">🔒 Bloquear ahora</button>`;
+  el.innerHTML=t; const lb=$("#lockBtn"); lb&&lb.addEventListener("click",()=>{ closeDrawer(); lockApp(); });
   const ib=$("#instBtn"); ib&&ib.addEventListener("click",doInstall);
 }
 async function fullBackup(conArchivos){
@@ -573,13 +663,14 @@ const ROUTES = [
   {id:"facturas", t:"Facturas", i:"doc"},
   {id:"ventas", t:"Ventas de GLP", i:"sale"},
   {id:"reportes", t:"Reportes", i:"chart"},
+  {id:"osinergmin", t:"Precios Osinergmin", i:"trend"},
   {sep:"Portales"},
   {id:"portales", t:"OSINERGMIN · SCOP · Primax", i:"link"},
   {sep:"Datos"},
   {id:"proveedores", t:"Proveedores y precios", i:"users"},
   {id:"unidades", t:"Unidades de transporte", i:"truck"},
   {id:"empresa", t:"Mi empresa", i:"building"},
-  {id:"respaldo", t:"Nube, instalación y copias", i:"cloud"},
+  {id:"respaldo", t:"Nube, seguridad y copias", i:"cloud"},
 ];
 const route = () => { const h = location.hash.replace("#",""); return ROUTES.some(r=>r.id===h) ? h : "resumen"; };
 window.addEventListener("hashchange",()=>{ pendingRender=false; closeDrawer(); render(); window.scrollTo(0,0); });
@@ -605,11 +696,13 @@ function paintBrand(){
   $("#brandSub").textContent = S.empresa.ruc ? "RUC " + S.empresa.ruc : "Compras · depósitos · facturas";
 }
 function render(){
+  _coCache.clear();
   paintNav();
   const v = $("#view"), r = route();
-  const fn = {resumen:vResumen, nueva:vNueva, compras:vCompras, depositos:vDepositos, facturas:vFacturas, portales:vPortales, proveedores:vProveedores, empresa:vEmpresa, reportes:vReportes, respaldo:vRespaldo, comparar:vComparar, unidades:vUnidades, ventas:vVentas}[r];
+  const fn = {resumen:vResumen, nueva:vNueva, compras:vCompras, depositos:vDepositos, facturas:vFacturas, portales:vPortales, proveedores:vProveedores, empresa:vEmpresa, reportes:vReportes, respaldo:vRespaldo, comparar:vComparar, unidades:vUnidades, ventas:vVentas, osinergmin:vOsinergmin}[r];
   v.innerHTML = fn();
   bind[r] && bind[r](v);
+  const qv=$("#qVoz",v); qv&&qv.addEventListener("click",dictarPrecios);
 }
 const bind = {};
 
@@ -623,14 +716,18 @@ function buildAlerts(){
     const dep = depositosCompra(c.id);
     if(dep < num(c.montoDepositar)-0.01) out.push({lvl:"warn", t:`Compra del ${fdate(c.fecha)} a ${esc(provName(c.proveedorId))}: faltan ${money(num(c.montoDepositar)-dep)} por depositar.`, go:"#compras"});
   });
-  S.ventas.filter(v=>v.estado!=="Anulada"&&v.scop&&v.scop.codigo&&v.scop.estado!=="cerrado").forEach(v=>out.push({lvl:"warn", t:`Venta de GLP del ${fdate(v.fecha)} a ${esc((v.cliente&&v.cliente.nombre)||"cliente")}: el SCOP de venta ${esc(v.scop.codigo)} no está cerrado.`, go:"#ventas"}));
-  S.ventas.filter(v=>v.estado!=="Anulada"&&v.scop&&!v.scop.codigo).forEach(v=>out.push({lvl:"warn", t:`Venta de GLP del ${fdate(v.fecha)}: falta el código SCOP de venta.`, go:"#ventas"}));
+  S.ventas.filter(v=>v.estado!=="Anulada"&&v.scop&&v.scop.codigo&&v.scop.estado!=="cerrado").forEach(v=>out.push({lvl:"warn", t:`${esSalidaPropia(v)?"Descarga a tu tanque":"Venta de GLP"} del ${fdate(v.fecha)}${esSalidaPropia(v)?"":" a "+esc((v.cliente&&v.cliente.nombre)||"cliente")}: el SCOP de venta ${esc(v.scop.codigo)} no está cerrado.`, go:"#ventas"}));
+  S.ventas.filter(v=>v.estado!=="Anulada"&&v.scop&&!v.scop.codigo).forEach(v=>out.push({lvl:"warn", t:`${esSalidaPropia(v)?"Descarga a tu tanque":"Venta de GLP"} del ${fdate(v.fecha)}: falta el código SCOP.`, go:"#ventas"}));
   S.proveedores.forEach(p=>(p.productos||[]).forEach(pr=>{
     if(!num(pr.precio)) out.push({lvl:"warn", t:`Falta el precio referencial de ${esc(pr.nombre)} en ${esc(p.nombre)}.`, go:"#proveedores"});
     else if(pr.actualizado && daysBetween(pr.actualizado, today())>7) out.push({lvl:"warn", t:`Precio de ${esc(pr.nombre)} (${esc(p.nombre)}) sin actualizar desde ${fdate(pr.actualizado)}.`, go:"#proveedores"});
   }));
-  const refB=[lastBackup, dirHandle?lastFileSave:"", cloudOn()?lastCloudSave:""].filter(Boolean).sort().pop()||"";
+  const refB=[lastBackup, cloudOn()&&!cloudPend?lastCloudSave:""].filter(Boolean).sort().pop()||"";
+  if(cloudOn() && adjPend) out.push({lvl:"bad", t:`${adjPend} comprobante(s) aún no están en tu nube. ${esc(adjErr)}`, go:"#respaldo"});
+  if(!pinCfg && (S.compras.length||S.depositos.length)) out.push({lvl:"warn", t:"Protege la app con un PIN de acceso en este equipo.", go:"#respaldo"});
+  S.compras.filter(c=>c.tipo==="glp" && c.estado!=="Anulada" && ["Facturada","Recibida"].includes(c.estado) && !pesajeDe(c)).forEach(c=>out.push({lvl:"warn", t:`Compra de GLP del ${fdate(c.fecha)}: falta registrar la hoja de pesaje (kg y galones).`, go:"#compras"}));
   if((S.compras.length||S.depositos.length) && (!refB || daysBetween(refB.slice(0,10),today())>7)) out.push({lvl:"warn", t:"Hace más de una semana que no guardas una copia de seguridad de tus datos.", go:"#respaldo"});
+  { const lun=lunesDe(today()), a=ultimaRef(), d=new Date(); if((!a||a.fecha<lun) && (d.getDay()!==1||d.getHours()>=12) && (a||S.compras.length)) out.push({lvl:"warn", t:`Registra los precios de referencia de Osinergmin de la semana del ${fdate(lun)} (se publican los lunes).`, go:"#osinergmin"}); }
   S.proveedores.forEach(p=>{ const s=saldoProveedor(p.id); if(s.saldo < -0.01) out.push({lvl:"bad", t:`Deuda con ${esc(p.nombre)}: ${money(-s.saldo)} facturado sin cubrir con depósitos.`, go:"#proveedores"}); });
   return out;
 }
@@ -653,6 +750,7 @@ const ICONS={
  cloud:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z"/>',
  install:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
  sale:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
 };
 const ic=(n,col="currentColor",s=19,sw=2)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const EXTRA_COL=["#4ADE80","#F97316","#38BDF8","#FACC15","#F472B6","#A3E635"];
@@ -794,8 +892,8 @@ function vResumen(){
   const mesNombre=`${["enero","febrero","marzo","abril","mayo","junio","julio","agosto","setiembre","octubre","noviembre","diciembre"][+cur.slice(5,7)-1]} ${cur.slice(0,4)}`;
   const kpis=prods.map(p=>{ const c=G.byM[cur]?.[p]||0, pv=G.byM[prev]?.[p]||0; const d=pv?Math.round((c-pv)/pv*100):null;
     return `<div class="card kpi"><div class="lab"><span>${esc(p)}</span><i class="dot" style="background:${pcol(p)}"></i></div><div class="big">${qty(Math.round(c))} <span style="font-size:14px;color:var(--muted)">${isGlp(p)?"kg":"gal"}</span></div><div class="foot"><span class="delta" style="color:${pcol(p)}">${d===null?(c?"Nuevo este mes":"Sin compras este mes"):(d>=0?"▲ ":"▼ ")+Math.abs(d)+"% vs. "+mLabel(prev).toLowerCase()}</span>${svgSpark(months.map(m=>G.byM[m]?.[p]||0),pcol(p))}</div></div>`; }).join("");
-  const vMes=S.ventas.filter(v=>v.estado!=="Anulada"&&String(v.fecha).slice(0,7)===cur), vGal=vMes.reduce((a,v)=>a+num(v.galones),0), vGan=vMes.reduce((a,v)=>a+ventaGanancia(v),0);
-  const kVentas=S.ventas.length?`<a class="card kpi" href="#ventas" style="text-decoration:none;color:inherit"><div class="lab"><span>Ventas GLP del mes</span><i class="dot" style="background:#3EC5FF"></i></div><div class="big">${qty(Math.round(vGal))} <span style="font-size:14px;color:var(--muted)">gal</span></div><div class="foot"><span class="delta" style="color:${vGan<0?"var(--bad)":"var(--ok)"}">Ganancia ${money(vGan)}</span>${svgSpark(months.map(m=>S.ventas.filter(v=>v.estado!=="Anulada"&&String(v.fecha).slice(0,7)===m).reduce((a,v)=>a+num(v.galones),0)),"#3EC5FF")}</div></a>`:"";
+  const vMes=S.ventas.filter(v=>esVenta(v)&&String(v.fecha).slice(0,7)===cur), vGal=vMes.reduce((a,v)=>a+num(v.galones),0), vGan=vMes.reduce((a,v)=>a+ventaGanancia(v),0);
+  const kVentas=S.ventas.length?`<a class="card kpi" href="#ventas" style="text-decoration:none;color:inherit"><div class="lab"><span>Ventas GLP del mes</span><i class="dot" style="background:#3EC5FF"></i></div><div class="big">${qty(Math.round(vGal))} <span style="font-size:14px;color:var(--muted)">gal</span></div><div class="foot"><span class="delta" style="color:${vGan<0?"var(--bad)":"var(--ok)"}">Ganancia real ${money(vGan)}</span>${svgSpark(months.map(m=>S.ventas.filter(v=>esVenta(v)&&String(v.fecha).slice(0,7)===m).reduce((a,v)=>a+num(v.galones),0)),"#3EC5FF")}</div></a>`:"";
   const kMonto=`<div class="card kpi"><div class="lab"><span>Facturado del mes</span><i class="dot" style="background:var(--ok)"></i></div><div class="big">${money(G.monto[cur]||0)}</div><div class="foot"><span class="delta" style="color:var(--ok)">${S.facturas.filter(f=>String(docFecha(f)).slice(0,7)===cur).length} factura(s)</span>${svgSpark(months.map(m=>G.monto[m]||0),"#4ADE80")}</div></div>`;
   const totProd=prods.map(p=>({label:p,val:months.reduce((a,m)=>a+(G.byMgal[m]?.[p]||0),0),col:pcol(p)})).filter(x=>x.val>0);
   const totGal=totProd.reduce((a,x)=>a+x.val,0);
@@ -807,6 +905,7 @@ function vResumen(){
   const ult=[...S.compras].sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).slice(0,6);
   return `<div class="head"><div><h2>Panel de compras</h2><p>${mesNombre[0].toUpperCase()+mesNombre.slice(1)} · saldo por proveedor = saldo inicial + depósitos − facturas.</p></div>
     <div class="row"><button class="btn" id="rVoucher">${ic("cam")}Subir voucher</button><a class="btn" href="#comparar">${ic("scale")}Comparar precios</a><a class="btn pri" href="#nueva">${ic("plus","currentColor",18,2.5)}Nueva compra</a></div></div>
+    ${accesosHtml()}
     ${!S.proveedores.length?`<div class="card"><h3>Empieza aquí</h3><p class="muted">Registra los datos de tu empresa y tu cisterna, y luego tus proveedores de combustibles líquidos y GLP con sus cuentas y precios. Los gráficos se llenan solos con cada compra.</p><div class="row"><a class="btn pri" href="#empresa">Mi empresa</a><a class="btn" href="#proveedores">Agregar proveedor</a></div></div>`:""}
     <div class="grid g4">${kpis}${kMonto}${kVentas}</div>
     <div class="flex">
@@ -1211,7 +1310,10 @@ function modalCompra(id){
    ${sinProd.length?`<div class="small p-warn">Hay ${sinProd.length} factura(s) antigua(s) de esta compra sin producto asignado: ábrelas en Facturas y elige su producto.</div>`:""}
    ${Array.isArray(c.carga)&&c.carga.some(x=>x.producto)?`<div class="small"><b>Carga:</b> ${c.carga.map(x=>`${glp?"Tanque":"C"+x.comp} (${qty(x.capacidad)}): ${x.producto?`${esc(shortProd(x.producto))} ${qty(x.cantidad)} gal`:"vacío"}`).join(" · ")}</div>`:""}
    <form id="fc"><div class="fields">
-      ${glp?`<label class="f">SCOP del transportista (opcional)<input id="sTra" class="mono" inputmode="numeric" value="${esc(c.scopTransportista||"")}"></label>`:""}
+      ${glp?`<label class="f">SCOP del transportista (opcional)<input id="sTra" class="mono" inputmode="numeric" value="${esc(c.scopTransportista||"")}"></label>
+      <label class="f">Hoja de pesaje: kilogramos<input id="pzKg" type="number" step="any" min="0" class="mono" value="${esc((c.pesaje&&c.pesaje.kg)||"")}"></label>
+      <label class="f">Hoja de pesaje: galones<input id="pzGal" type="number" step="any" min="0" class="mono" value="${esc((c.pesaje&&c.pesaje.gal)||"")}"><span class="small muted" id="pzInfo"></span></label>
+      <label class="f">Foto o PDF de la hoja de pesaje<input id="pzFile" type="file" accept="image/*,application/pdf" capture="environment">${c.pesaje&&c.pesaje.archivo?fileLink(c.pesaje.archivo,"Ver hoja guardada"):""}</label>`:""}
       <label class="f">Placa cisterna<input id="sPla" class="mono" value="${esc(placaOf(c))}" placeholder="ABC-123"></label>
       <label class="f">Conductor<input id="sCon" value="${esc(conductorOf(c))}"></label>
       <label class="f">Estado de la compra<select id="cEst">${ESTADOS.map(e=>`<option ${c.estado===e?"selected":""}>${e}</option>`).join("")}</select></label>
@@ -1222,7 +1324,12 @@ function modalCompra(id){
    <div class="row between"><button class="btn danger" id="mDel">Eliminar compra</button><div class="row"><button class="btn" data-close>Cerrar</button><button class="btn pri" id="mSave">Guardar cambios</button></div></div>`,
   m=>{
     const readScops=()=>(c.items||[]).map((i,k)=>{ const codigo=$(`[data-sc="${k}"]`,m).value.trim(); let estado=$(`[data-se="${k}"]`,m).value; if(codigo&&estado==="pendiente") estado="generado"; return {producto:i.producto, codigo, estado}; });
-    const persistir=async()=>{ const {id:_,scop,...rest}=c; await save("compras",id,{...rest, scops:readScops(), scopTransportista:glp?($("#sTra",m).value.trim()):"", placa:$("#sPla",m).value.trim().toUpperCase(), conductor:$("#sCon",m).value.trim(), estado:$("#cEst",m).value, notas:$("#cNot",m).value}); };
+    const pzInfo=()=>{ const kg=num($("#pzKg",m)&&$("#pzKg",m).value), gal=num($("#pzGal",m)&&$("#pzGal",m).value), el=$("#pzInfo",m); if(el) el.textContent=kg&&gal?`Factor real de esta carga: ${(kg/gal).toFixed(4)} kg/gal`:""; };
+    if(glp){ pzInfo(); $("#pzKg",m).addEventListener("input",pzInfo); $("#pzGal",m).addEventListener("input",pzInfo); }
+    const leerPesaje=async()=>{ if(!glp) return c.pesaje||null; const kg=num($("#pzKg",m).value), gal=num($("#pzGal",m).value), fl=$("#pzFile",m).files[0];
+      let archivo=(c.pesaje&&c.pesaje.archivo)||""; if(fl){ archivo=await storeFile(fl); }
+      return (kg||gal||archivo)?{kg:kg||"", gal:gal||"", archivo}:null; };
+    const persistir=async()=>{ const {id:_,scop,...rest}=c; const pesaje=await leerPesaje(); await save("compras",id,{...rest, pesaje, scops:readScops(), scopTransportista:glp?($("#sTra",m).value.trim()):"", placa:$("#sPla",m).value.trim().toUpperCase(), conductor:$("#sCon",m).value.trim(), estado:$("#cEst",m).value, notas:$("#cNot",m).value}); };
     $("#mDep",m).addEventListener("click",async()=>{ try{ await persistir(); }catch(_){ } closeModal(); modalDeposito({proveedorId:c.proveedorId, compraId:id}); });
     $$("[data-fn]",m).forEach(b=>b.addEventListener("click",async()=>{ try{ await persistir(); }catch(_){ } closeModal(); const it=itemDe(c,b.dataset.fn); modalFactura({proveedorId:c.proveedorId, compraId:id, producto:b.dataset.fn, galones:it?num(it.cantidad):""}); }));
     $$("[data-fe]",m).forEach(b=>b.addEventListener("click",async()=>{ try{ await persistir(); }catch(_){ } closeModal(); modalFactura(S.facturas.find(f=>f.id===b.dataset.fe)); }));
@@ -1577,7 +1684,7 @@ function modalFactura(f0){
 function vPortales(){
   const P=S.portales, E=S.empresa;
   const card=(cls,titulo,desc,key,def,extra)=>{
-    const url=P[key]||def;
+    const url=portalUrl(key);
     return `<div class="card portal ${cls}"><h3>${titulo}</h3><p class="small muted">${desc}</p>
      ${url?`<a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">Abrir portal ↗</a>`:'<p class="small p-warn">Configura la dirección del portal abajo.</p>'}
      <div class="small mono muted" style="word-break:break-all">${esc(url||"")}</div>${extra||""}</div>`;
@@ -1586,10 +1693,11 @@ function vPortales(){
   const scopList=S.compras.filter(c=>c.estado!=="Anulada").sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).slice(0,25);
   const scopRows=scopList.flatMap(c=>scopsOf(c).map((s,k)=>({c,s,k,it:(c.items||[])[k],f:facturaDe(c.id,s.producto)})));
   return `<div class="head"><div><h2>OSINERGMIN · SCOP · Primax Solutions</h2><p>Accesos directos a los portales y registro de los códigos SCOP de cada carga. La app no inicia sesión por ti ni guarda contraseñas: el portal se abre en otra pestaña.</p></div></div>
-  <div class="grid g3">
+  <div class="grid g2">
    ${card("osi","LOGIN · PVO · OSINERGMIN/LIQUIDOS","Plataforma Virtual de Osinergmin para combustibles líquidos: SCOP de carga y trámites.","pvo","https://www.osinergmin.gob.pe", cl("Registro de hidrocarburos",E.registroHidrocarburos)+cl("Código de Usuario SCOP",E.usuarioScop||DEF_EMP.usuarioScop))}
    ${card("glp","LOGIN · PVO · OSINERGMIN/GLP","Plataforma Virtual de Osinergmin para la distribución de GLP: SCOP de carga y trámites.","scop","https://www.osinergmin.gob.pe", cl("Registro de Hidrocarburos de Distribuidor de GLP N°",E.registroGLP||DEF_EMP.registroGLP)+cl("Código de Usuario SCOP",E.usuarioScopGLP||DEF_EMP.usuarioScopGLP))}
    ${card("","PRIMAX SOLUTIONS · GLP","Plataforma de Primax para clientes: pedidos, estado de cuenta y documentos de GLP.","primax","", cl("RUC",E.ruc))}
+   ${card("osi","PRECIOS DE REFERENCIA · OSINERGMIN","Publicación semanal (lunes, antes del mediodía). Regístrala en la app para comparar las últimas 3 semanas.","ref","", '<a class="btn sm" href="#osinergmin">Ver comparativo en la app</a>')}
   </div>
   <div class="card"><div class="row between"><h3>Registro SCOP por producto</h3><span class="small muted">Cada producto lleva su propio SCOP de carga y su factura. Toca una fila para registrar</span></div>
    ${scopRows.length?`<div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Proveedor</th><th>Producto</th><th class="n">Galones</th><th>SCOP de carga</th><th>Estado SCOP</th><th>Factura</th><th>Placa</th><th>Compra</th></tr></thead><tbody>
@@ -1598,9 +1706,10 @@ function vPortales(){
    <p class="small muted">Al recibir el combustible, cierra la orden en el SCOP y márcala aquí como "Cerrado". La app te avisa cuando una compra recibida sigue con el SCOP abierto.</p>
   </div>
   <form class="card" id="fPort"><h3>Direcciones de los portales</h3><p class="small muted">Pega aquí la dirección exacta de la pantalla de ingreso que usas en cada portal.</p>
-   <div class="fields"><label class="f wide">PVO OSINERGMIN / Líquidos<input id="uPvo" type="url" value="${esc(P.pvo||"https://www.osinergmin.gob.pe")}"></label>
-   <label class="f wide">PVO OSINERGMIN / GLP<input id="uScop" type="url" value="${esc(P.scop||"https://www.osinergmin.gob.pe")}" placeholder="https://…"></label>
-   <label class="f wide">PRIMAX SOLUTIONS<input id="uPrx" type="url" value="${esc(P.primax||"")}" placeholder="https://…"></label></div>
+   <div class="fields"><label class="f wide">PVO OSINERGMIN / Líquidos<input id="uPvo" type="url" value="${esc(portalUrl("pvo"))}"></label>
+   <label class="f wide">PVO OSINERGMIN / GLP<input id="uScop" type="url" value="${esc(portalUrl("scop"))}" placeholder="https://…"></label>
+   <label class="f wide">PRIMAX SOLUTIONS<input id="uPrx" type="url" value="${esc(portalUrl("primax"))}" placeholder="https://…"></label>
+   <label class="f wide">Precios de referencia OSINERGMIN<input id="uRef" type="url" value="${esc(portalUrl("ref"))}" placeholder="https://…"></label></div>
    <div class="row"><button class="btn pri" type="submit">Guardar direcciones</button></div></form>`;
 }
 bind.portales = v=>{
@@ -1608,13 +1717,13 @@ bind.portales = v=>{
   bindCompraRows(v);
   $("#fPort",v).addEventListener("submit",async e=>{ e.preventDefault();
     const clean=u=>{ u=u.trim(); return !u||/^https?:\/\//i.test(u)?u:"https://"+u; };
-    try{ await save("config","portales",{pvo:clean($("#uPvo",v).value), scop:clean($("#uScop",v).value), primax:clean($("#uPrx",v).value)}); toast("Direcciones guardadas."); }catch(_){}
+    try{ await save("config","portales",{...S.portales, pvo:clean($("#uPvo",v).value), scop:clean($("#uScop",v).value), primax:clean($("#uPrx",v).value), ref:clean($("#uRef",v).value)}); toast("Direcciones guardadas."); }catch(_){}
   });
 };
 
 /* ---- Proveedores ---- */
 function vProveedores(){
-  return `<div class="head"><div><h2>Proveedores y precios</h2><p>Precios referenciales con IGV por unidad. Actualízalos antes de cada compra para calcular el depósito.</p></div><button class="btn pri" id="nProv">Agregar proveedor</button></div>
+  return `<div class="head"><div><h2>Proveedores y precios</h2><p>Precios referenciales con IGV por unidad. Actualízalos antes de cada compra para calcular el depósito.</p></div><div class="row"><button class="btn" id="qVoz">🎤 Dictar precios</button><button class="btn pri" id="nProv">Agregar proveedor</button></div></div>
   ${S.proveedores.length?`<div class="grid g2">${S.proveedores.map(p=>{ const s=saldoProveedor(p.id); return `<div class="card saldo ${p.tipo==="glp"?"glp":"liq"}">
     <div class="row between"><h3>${esc(p.nombre)}</h3>${tipoTag(p.tipo)}</div>
     <dl class="kv small"><dt>RUC</dt><dd class="mono">${esc(p.ruc||"—")}</dd><dt>Contacto</dt><dd>${esc([p.contacto,p.telefono].filter(Boolean).join(" · ")||"—")}</dd><dt>Percepción</dt><dd>${num(p.percepcionPct)}%</dd><dt>Saldo</dt><dd class="num ${s.saldo>=0?"pos":"neg"}">${s.saldo>=0?"A favor ":"Por pagar "}${money(Math.abs(s.saldo))}</dd></dl>
@@ -1687,7 +1796,7 @@ function modalPrecios(pid){
   const pct=num(p.percepcionPct);
   openModal(`<h2>Precios referenciales · ${esc(p.nombre)}</h2><p class="small muted">Solo sirven para cotizar y comparar antes de comprar; no entran en los reportes. Se guardan <b>con impuestos</b> y con 4 decimales. Combustibles líquidos: el precio que da el proveedor (ya incluye sus impuestos). GLP: por kilogramo; puedes escribirlo con impuestos (IGV 18% + percepción ${pct}%) o sin impuestos y la app lo convierte.</p>
    <div class="tablewrap"><table class="lines"><thead><tr><th>Producto</th><th>Unidad</th><th class="n">Precio actual</th><th>Escribo el precio</th><th class="n">Nuevo precio</th><th></th></tr></thead><tbody id="pb"></tbody></table></div>
-   <button class="btn sm" id="addPr">+ Agregar producto</button>
+   <div class="row"><button class="btn sm" id="addPr">+ Agregar producto</button><button class="btn sm" id="prVoz">🎤 Dictar precios</button></div>
    ${(p.historial||[]).length?`<details><summary class="small">Historial de precios (${p.historial.length})</summary><div class="small">${[...p.historial].reverse().slice(0,30).map(h=>`<div>${fdate(h.fecha)} · ${esc(h.producto)}: ${money4(h.anterior)} → <b>${money4(h.precio)}</b></div>`).join("")}</div></details>`:""}
    <div class="row between"><span></span><div class="row"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="prSave">Guardar precios</button></div></div>`,
   m=>{
@@ -1708,6 +1817,9 @@ function modalPrecios(pid){
     paint();
     const first=$('[data-k="nuevo"]',m); first&&first.focus();
     $("#addPr",m).addEventListener("click",()=>{prods.push({nombre:"",unidad:"gal",precio:0,actualizado:"",modo:"con"}); paint();});
+    $("#prVoz",m).addEventListener("click",()=>dictar("Dictar precios de "+p.nombre,'Ejemplo: "GLP tres con veinticinco" o "diésel doce noventa, regular trece diez, premium catorce veinte".',txt=>{
+      let n=0; parseVozPrecios(txt,pid).forEach(it=>{ const i=prods.findIndex(x=>prodKey(x.nombre)===it.k); if(i>=0&&it.precio>0){ prods[i].nuevo=it.precio; prods[i].modo="con"; n++; } });
+      paint(); toast(n?`${n} precio(s) dictado(s): revisa y toca Guardar precios.`:"No entendí ningún precio. Intenta de nuevo o escríbelo."); }));
     $("#prSave",m).addEventListener("click",async e=>{
       const hist=[...(p.historial||[])]; const hoy=today();
       const out=prods.filter(x=>String(x.nombre).trim()).map(x=>{
@@ -1865,112 +1977,147 @@ const XLSX_LITE=(()=>{
 /* ============ Ventas de GLP (en galones) ============ */
 /* Costo por galón de GLP: promedio ponderado de lo FACTURADO en compras de GLP hasta la fecha (con impuestos),
    convirtiendo kg a galones con el factor de Mi empresa. Si aún no hay facturas, usa lo cotizado en las compras. */
+/* v12 — GLP
+   · Hoja de pesaje: cada compra de GLP guarda los kg y galones que indica la hoja (c.pesaje = {kg, gal, archivo}).
+     Si existe, manda sobre el factor kg/gal (que queda solo como respaldo y para cotizar).
+   · Costo por galón: promedio ponderado de lo facturado.
+       costo  = con impuestos (como antes, incluye percepción)
+       neto   = sin IGV y sin percepción (la percepción es un adelanto de IGV recuperable)
+   · Ganancia real = galones × (precio de venta ÷ 1.18 − costo neto). La bruta (con IGV) queda como referencia.
+   · Salidas: v.destino = "cliente" (venta) | "propio" (descarga a tu tanque del grifo: no es venta, sí resta stock). */
+const IGV=0.18;
+function pesajeDe(c){ const p=(c&&c.pesaje)||{}, kg=num(p.kg), gal=num(p.gal); return kg>0&&gal>0?{kg,gal,factor:kg/gal}:null; }
+const glpItems=c=>(c.items||[]).filter(i=>isGlp(i.producto));
+const _coCache=new Map();
 function costoGlpGal(hasta){
-  let monto=0, gal=0, base="facturas";
+  const key=hasta||"*"; if(_coCache.has(key)) return _coCache.get(key);
+  let monto=0, neto=0, gal=0, base="facturas";
   S.facturas.filter(f=>isGlp(f.producto||"") && fechaOk(docFecha(f)) && (!hasta || docFecha(f)<=hasta)).forEach(f=>{
-    const c=f.compraId?S.compras.find(k=>k.id===f.compraId):null, it=c?itemDe(c,f.producto):null;
+    const c=f.compraId?S.compras.find(k=>k.id===f.compraId):null, it=c?itemDe(c,f.producto):null, pz=c&&glpItems(c).length===1?pesajeDe(c):null;
     const q=num(f.galones)?num(f.galones):(it?num(it.cantidad):0), u=num(f.galones)?unitOf(f.producto,f.unidad||(it&&it.unidad)):unitOf(f.producto,it&&it.unidad);
-    const g=toGal(q,u); if(g>0){ monto+=facTotal(f); gal+=g; } });
+    const g=pz?pz.gal:toGal(q,u); if(g>0){ monto+=facTotal(f); neto+=(facTotal(f)-num(f.percepcion))/(1+IGV); gal+=g; } });
   if(!gal){ base="compras";
-    S.compras.filter(c=>c.estado!=="Anulada" && fechaOk(c.fecha) && (!hasta||c.fecha<=hasta)).forEach(c=>(c.items||[]).filter(i=>isGlp(i.producto)).forEach(i=>{ const g=toGal(i.cantidad,unitOf(i.producto,i.unidad)); if(g>0){ monto+=num(i.importe); gal+=g; } })); }
-  return gal ? {costo:monto/gal, base, gal} : {costo:0, base:null, gal:0};
+    S.compras.filter(c=>c.estado!=="Anulada" && fechaOk(c.fecha) && (!hasta||c.fecha<=hasta)).forEach(c=>{ const its=glpItems(c), pz=its.length===1?pesajeDe(c):null, pct=num((prov(c.proveedorId)||{}).percepcionPct);
+      its.forEach(i=>{ const g=pz?pz.gal:toGal(i.cantidad,unitOf(i.producto,i.unidad)); if(g>0){ monto+=num(i.importe); neto+=num(i.importe)/((1+IGV)*(1+pct/100)); gal+=g; } }); }); }
+  const r= gal ? {costo:monto/gal, neto:neto/gal, ratio:monto?neto/monto:1/(1+IGV), base, gal} : {costo:0, neto:0, ratio:1/(1+IGV), base:null, gal:0};
+  _coCache.set(key,r); return r;
 }
+function glpCompradoGalDe(c){ const its=glpItems(c); if(!its.length) return 0; const pz=pesajeDe(c); if(pz && its.length===1) return pz.gal;
+  return its.reduce((x,i)=>{ const f=facturaDe(c.id,i.producto); return x+(f&&num(f.galones)?toGal(f.galones,unitOf(i.producto,f.unidad||i.unidad)):toGal(i.cantidad,unitOf(i.producto,i.unidad))); },0); }
 function stockGlp(hasta){
-  const comprado=S.compras.filter(c=>c.estado!=="Anulada" && fechaOk(c.fecha) && (!hasta||c.fecha<=hasta)).reduce((a,c)=>a+(c.items||[]).filter(i=>isGlp(i.producto)).reduce((x,i)=>{ const f=facturaDe(c.id,i.producto); const q=f&&num(f.galones)?toGal(f.galones,unitOf(i.producto,f.unidad||i.unidad)):toGal(i.cantidad,unitOf(i.producto,i.unidad)); return x+q; },0),0);
-  const vendido=S.ventas.filter(v=>v.estado!=="Anulada" && fechaOk(v.fecha) && (!hasta||v.fecha<=hasta)).reduce((a,v)=>a+num(v.galones),0);
-  return {comprado, vendido, disponible:comprado-vendido};
+  const comprado=S.compras.filter(c=>c.estado!=="Anulada" && fechaOk(c.fecha) && (!hasta||c.fecha<=hasta)).reduce((a,c)=>a+glpCompradoGalDe(c),0);
+  const sal=S.ventas.filter(v=>v.estado!=="Anulada" && fechaOk(v.fecha) && (!hasta||v.fecha<=hasta));
+  const vendido=sal.filter(v=>!esSalidaPropia(v)).reduce((a,v)=>a+num(v.galones),0), propio=sal.filter(esSalidaPropia).reduce((a,v)=>a+num(v.galones),0);
+  return {comprado, vendido, propio, disponible:comprado-vendido-propio};
 }
-const ventaTotal=v=>r2(num(v.galones)*num(v.precioGal));
-const ventaGanancia=v=>r2(num(v.galones)*(num(v.precioGal)-num(v.costoGal)));
+const esSalidaPropia=v=>v.destino==="propio";
+const esVenta=v=>v.estado!=="Anulada"&&!esSalidaPropia(v);
+const costoNetoGal=v=>num(v.costoNetoGal)?num(v.costoNetoGal):num(v.costoGal)*costoGlpGal(v.fecha).ratio;
+const ventaTotal=v=>esSalidaPropia(v)?0:r2(num(v.galones)*num(v.precioGal));
+const ventaGanancia=v=>esSalidaPropia(v)?0:r2(num(v.galones)*(num(v.precioGal)/(1+IGV)-costoNetoGal(v)));
+const ventaGananciaBruta=v=>esSalidaPropia(v)?0:r2(num(v.galones)*(num(v.precioGal)-num(v.costoGal)));
+const margenReal=(gan,total)=>total?gan/(total/(1+IGV)):0;
 const scopVentaPill=v=>{ const s=v.scop||{}; return !s.codigo?'<span class="pill p-mut">Sin SCOP</span>':s.estado==="cerrado"?'<span class="pill p-ok">SCOP cerrado</span>':'<span class="pill p-warn">SCOP abierto</span>'; };
-const clientesConocidos=()=>{ const m=new Map(); S.ventas.forEach(v=>{ const c=v.cliente||{}; if(c.nombre) m.set(c.nombre,c.ruc||""); }); return [...m.entries()]; };
+const clientesConocidos=()=>{ const m=new Map(); S.ventas.filter(v=>!esSalidaPropia(v)).forEach(v=>{ const c=v.cliente||{}; if(c.nombre) m.set(c.nombre,c.ruc||""); }); return [...m.entries()]; };
 const FV={mes:today().slice(0,7)};
 function vVentas(){
   const st=stockGlp(), co=costoGlpGal(today());
-  const delMes=S.ventas.filter(v=>v.estado!=="Anulada" && String(v.fecha).slice(0,7)===FV.mes);
-  const gal=delMes.reduce((a,v)=>a+num(v.galones),0), tot=delMes.reduce((a,v)=>a+ventaTotal(v),0), gan=delMes.reduce((a,v)=>a+ventaGanancia(v),0);
-  const porCobrar=S.ventas.filter(v=>v.estado!=="Anulada"&&v.cobro!=="cobrado").reduce((a,v)=>a+ventaTotal(v),0);
+  const delMes=S.ventas.filter(v=>esVenta(v) && String(v.fecha).slice(0,7)===FV.mes);
+  const propMes=S.ventas.filter(v=>v.estado!=="Anulada" && esSalidaPropia(v) && String(v.fecha).slice(0,7)===FV.mes), galProp=propMes.reduce((a,v)=>a+num(v.galones),0);
+  const gal=delMes.reduce((a,v)=>a+num(v.galones),0), tot=delMes.reduce((a,v)=>a+ventaTotal(v),0), gan=delMes.reduce((a,v)=>a+ventaGanancia(v),0), ganB=delMes.reduce((a,v)=>a+ventaGananciaBruta(v),0);
+  const porCobrar=S.ventas.filter(v=>esVenta(v)&&v.cobro!=="cobrado").reduce((a,v)=>a+ventaTotal(v),0);
   const meses=[...new Set(S.ventas.map(v=>String(v.fecha).slice(0,7)).concat([today().slice(0,7)]))].filter(Boolean).sort().reverse();
   const list=[...S.ventas].filter(v=>String(v.fecha).slice(0,7)===FV.mes).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
-  return `<div class="head"><div><h2>Ventas de GLP</h2><p>Lo que sale de tu cisterna de GLP, en galones. La ganancia compara el precio de venta con el costo promedio por galón de tus compras de GLP facturadas (con impuestos, convertidas de kg a galones con ${glpF()} kg/gal).</p></div><button class="btn pri" id="nVen">${ic("plus","currentColor",16,2.5)}Registrar venta</button></div>
+  return `<div class="head"><div><h2>Ventas de GLP</h2><p>Lo que sale de tu cisterna de GLP, en galones: ventas a clientes y descargas a tu propio tanque del grifo. La <b>ganancia real</b> se calcula sin IGV y sin percepción, con el costo promedio de tus compras de GLP facturadas (galones según la hoja de pesaje).</p></div><div class="row"><button class="btn" id="nDes">${ic("truck","currentColor",16)}Descarga a mi tanque</button><button class="btn pri" id="nVen">${ic("plus","currentColor",16,2.5)}Registrar venta</button></div></div>
   <div class="grid g4">
     <div class="card kpi"><div class="lab"><span>Vendido en el mes</span><i class="dot" style="background:#3EC5FF"></i></div><div class="big">${qty(Math.round(gal))} <span style="font-size:14px;color:var(--muted)">gal</span></div><div class="small muted">${delMes.length} venta(s)</div></div>
     <div class="card kpi"><div class="lab"><span>Total vendido</span></div><div class="big">${money(tot)}</div><div class="small muted">${gal?`Precio promedio ${money4(tot/gal)}/gal`:"—"}</div></div>
-    <div class="card kpi"><div class="lab"><span>Ganancia estimada</span></div><div class="big ${gan<0?"neg":"pos"}">${money(gan)}</div><div class="small muted">${gal?`${money4(gan/gal)} por galón · ${tot?Math.round(gan/tot*1000)/10:0}%`:"—"}</div></div>
-    <div class="card kpi"><div class="lab"><span>Costo actual por galón</span></div><div class="big" style="font-size:22px">${co.costo?money4(co.costo):"—"}</div><div class="small muted">${co.base==="facturas"?`Promedio de ${qty(Math.round(co.gal))} gal facturados`:co.base==="compras"?"Según compras (aún sin facturas)":"Registra compras de GLP"}</div></div>
-    <div class="card kpi"><div class="lab"><span>GLP disponible estimado</span></div><div class="big ${st.disponible<0?"neg":""}">${qty(Math.round(st.disponible))} <span style="font-size:14px;color:var(--muted)">gal</span></div><div class="small muted">Comprado ${qty(Math.round(st.comprado))} − vendido ${qty(Math.round(st.vendido))} gal · ≈ ${qty(Math.round(st.disponible*glpF()))} kg</div></div>
+    <div class="card kpi"><div class="lab"><span>Ganancia real (sin IGV)</span></div><div class="big ${gan<0?"neg":"pos"}">${money(gan)}</div><div class="small muted">${gal?`${money4(gan/gal)} por galón · ${Math.round(margenReal(gan,tot)*1000)/10}% de margen<br>Bruta con IGV (referencia): ${money(ganB)}`:"—"}</div></div>
+    <div class="card kpi"><div class="lab"><span>Costo actual por galón</span></div><div class="big" style="font-size:22px">${co.costo?money4(co.costo):"—"}</div><div class="small muted">${co.base?`Con impuestos · sin IGV ni percepción: <b>${money4(co.neto)}</b><br>`:""}${co.base==="facturas"?`Promedio de ${qty(Math.round(co.gal))} gal facturados`:co.base==="compras"?"Según compras (aún sin facturas)":"Registra compras de GLP"}</div></div>
+    <div class="card kpi"><div class="lab"><span>Descargado a tu tanque (mes)</span><i class="dot" style="background:#FFB020"></i></div><div class="big">${qty(Math.round(galProp))} <span style="font-size:14px;color:var(--muted)">gal</span></div><div class="small muted">${propMes.length} descarga(s) a tu grifo</div></div>
+    <div class="card kpi"><div class="lab"><span>GLP en tus cisternas (estimado)</span></div><div class="big ${st.disponible<0?"neg":""}">${qty(Math.round(st.disponible))} <span style="font-size:14px;color:var(--muted)">gal</span></div><div class="small muted">Comprado ${qty(Math.round(st.comprado))} − vendido ${qty(Math.round(st.vendido))} − descargado a tu tanque ${qty(Math.round(st.propio))} gal</div></div>
     <div class="card kpi"><div class="lab"><span>Por cobrar</span></div><div class="big" style="font-size:22px;color:${porCobrar?"var(--warn)":"var(--ok)"}">${money(porCobrar)}</div><div class="small muted">Ventas no marcadas como cobradas</div></div>
   </div>
   <div class="row"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Mes<select id="fvMes" style="width:auto">${meses.map(m=>`<option value="${m}" ${m===FV.mes?"selected":""}>${mesLargo(m)}</option>`).join("")}</select></label><a class="small" href="#reportes" id="fvRep">Ver más periodos en Reportes</a></div>
-  ${list.length?`<div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th class="n">Galones</th><th class="n">Precio venta</th><th class="n">Total</th><th class="n">Costo/gal</th><th class="n">Ganancia</th><th>SCOP de venta</th><th>Comprobante</th><th>Cobro</th></tr></thead><tbody>
-  ${list.map(v=>`<tr data-venta="${v.id}" style="cursor:pointer"><td>${fdate(v.fecha)}</td><td style="min-width:200px">${esc((v.cliente&&v.cliente.nombre)||"—")}${v.estado==="Anulada"?' <span class="pill p-bad">Anulada</span>':""}</td><td class="n">${qty(v.galones)}</td><td class="n">${money4(v.precioGal)}</td><td class="n"><b>${money(ventaTotal(v))}</b></td><td class="n muted">${money4(v.costoGal)}</td><td class="n ${ventaGanancia(v)<0?"neg":"pos"}">${money(ventaGanancia(v))}</td><td><span class="mono small">${esc((v.scop&&v.scop.codigo)||"")}</span> ${scopVentaPill(v)}</td><td class="mono small">${v.comprobante&&v.comprobante.numero?esc(`${v.comprobante.tipo||""} ${v.comprobante.serie||""}-${v.comprobante.numero}`):"—"}</td><td>${v.cobro==="cobrado"?'<span class="pill p-ok">Cobrado</span>':'<span class="pill p-warn">Por cobrar</span>'}</td></tr>`).join("")}
-  </tbody></table></div>`:'<div class="card empty">No hay ventas de GLP registradas en este mes.</div>'}`;
+  ${list.length?`<div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th class="n">Galones</th><th class="n">Precio venta</th><th class="n">Total</th><th class="n">Costo/gal</th><th class="n">Ganancia real</th><th>SCOP</th><th>Comprobante</th><th>Cobro</th></tr></thead><tbody>
+  ${list.map(v=>esSalidaPropia(v)?`<tr data-venta="${v.id}" style="cursor:pointer"><td>${fdate(v.fecha)}</td><td style="min-width:200px"><span class="pill" style="color:#FFB020">Descarga a tu tanque</span>${v.estado==="Anulada"?' <span class="pill p-bad">Anulada</span>':""}</td><td class="n">${qty(v.galones)}</td><td class="n muted">—</td><td class="n muted">—</td><td class="n muted">${money4(v.costoGal)}</td><td class="n muted">—</td><td><span class="mono small">${esc((v.scop&&v.scop.codigo)||"")}</span> ${scopVentaPill(v)}</td><td class="mono small">—</td><td class="muted">—</td></tr>`:`<tr data-venta="${v.id}" style="cursor:pointer"><td>${fdate(v.fecha)}</td><td style="min-width:200px">${esc((v.cliente&&v.cliente.nombre)||"—")}${v.estado==="Anulada"?' <span class="pill p-bad">Anulada</span>':""}</td><td class="n">${qty(v.galones)}</td><td class="n">${money4(v.precioGal)}</td><td class="n"><b>${money(ventaTotal(v))}</b></td><td class="n muted">${money4(v.costoGal)}</td><td class="n ${ventaGanancia(v)<0?"neg":"pos"}">${money(ventaGanancia(v))}</td><td><span class="mono small">${esc((v.scop&&v.scop.codigo)||"")}</span> ${scopVentaPill(v)}</td><td class="mono small">${v.comprobante&&v.comprobante.numero?esc(`${v.comprobante.tipo||""} ${v.comprobante.serie||""}-${v.comprobante.numero}`):"—"}</td><td>${v.cobro==="cobrado"?'<span class="pill p-ok">Cobrado</span>':'<span class="pill p-warn">Por cobrar</span>'}</td></tr>`).join("")}
+  </tbody></table></div>`:'<div class="card empty">No hay ventas ni descargas de GLP registradas en este mes.</div>'}`;
 }
 bind.ventas = v=>{
   $("#nVen",v).addEventListener("click",()=>modalVenta({}));
+  $("#nDes",v).addEventListener("click",()=>modalVenta({destino:"propio"}));
   $("#fvMes",v).addEventListener("change",e=>{ FV.mes=e.target.value; render(); });
   $("#fvRep",v).addEventListener("click",()=>{ REP.vista="ventas"; REP.tipo=""; });
   $$("[data-venta]",v).forEach(tr=>tr.addEventListener("click",()=>modalVenta(S.ventas.find(x=>x.id===tr.dataset.venta))));
 };
 function modalVenta(v0){
   const glpU=unidadesDe("glp");
-  const v={fecha:today(), cliente:{nombre:"",ruc:""}, galones:"", precioGal:"", costoGal:"", unidadId:(glpU.find(u=>u.propiedad==="propia")||glpU[0]||{}).id||"", scop:{codigo:"",estado:"pendiente"}, comprobante:{tipo:"Factura",serie:"",numero:""}, cobro:"pendiente", estado:"Registrada", notas:"", ...v0};
+  const v={destino:"cliente", fecha:today(), cliente:{nombre:"",ruc:""}, galones:"", precioGal:"", costoGal:"", unidadId:(glpU.find(u=>u.propiedad==="propia")||glpU[0]||{}).id||"", scop:{codigo:"",estado:"pendiente"}, comprobante:{tipo:"Factura",serie:"",numero:""}, cobro:"pendiente", estado:"Registrada", notas:"", ...v0};
   v.cliente={nombre:"",ruc:"",...(v.cliente||{})}; v.scop={codigo:"",estado:"pendiente",...(v.scop||{})}; v.comprobante={tipo:"Factura",serie:"",numero:"",...(v.comprobante||{})};
   const selfId=v0&&v0.id; let costoManual=!!(selfId&&v0.costoManual);
-  const ultimoPrecio=()=>{ const u=[...S.ventas].filter(x=>num(x.precioGal)).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)))[0]; return u?num(u.precioGal):""; };
-  if(!selfId && !v.precioGal) v.precioGal=ultimoPrecio();
-  openModal(`<h2>${selfId?"Editar":"Registrar"} venta de GLP</h2>
+  const ultimoPrecio=()=>{ const u=[...S.ventas].filter(x=>!esSalidaPropia(x)&&num(x.precioGal)).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)))[0]; return u?num(u.precioGal):""; };
+  if(!selfId && !v.precioGal && v.destino!=="propio") v.precioGal=ultimoPrecio();
+  openModal(`<h2 id="vTit">${selfId?"Editar":"Registrar"} ${v.destino==="propio"?"descarga a tu tanque":"venta de GLP"}</h2>
    <form id="fv"><div class="fields fac-grid">
-    <label class="f">Fecha de la venta<input type="date" id="vFec" value="${esc(v.fecha)}"></label>
-    <label class="f">Cliente<input id="vCli" list="vClis" value="${esc(v.cliente.nombre)}" placeholder="Razón social del cliente"><datalist id="vClis">${clientesConocidos().map(([n])=>`<option value="${esc(n)}">`).join("")}</datalist></label>
-    <label class="f">RUC del cliente<input id="vRuc" class="mono" inputmode="numeric" maxlength="11" value="${esc(v.cliente.ruc)}"></label>
-    <label class="f">Galones vendidos<input type="number" step="any" min="0" id="vGal" class="mono" value="${esc(v.galones)}"></label>
-    <label class="f">Precio de venta por galón (con impuestos)<input type="number" step="0.0001" min="0" id="vPre" class="mono" value="${esc(v.precioGal)}" placeholder="0.0000"></label>
-    <label class="f">Costo por galón<input type="number" step="0.0001" min="0" id="vCos" class="mono" value="${esc(v.costoGal)}" placeholder="0.0000"><span class="small" id="vCosInfo"></span></label>
+    <label class="f">Tipo de salida<select id="vDest"><option value="cliente" ${v.destino!=="propio"?"selected":""}>Venta a cliente</option><option value="propio" ${v.destino==="propio"?"selected":""}>Descarga a mi tanque (grifo)</option></select></label>
+    <label class="f">Fecha<input type="date" id="vFec" value="${esc(v.fecha)}"></label>
+    <label class="f sv">Cliente<input id="vCli" list="vClis" value="${esc(v.cliente.nombre)}" placeholder="Razón social del cliente"><datalist id="vClis">${clientesConocidos().map(([n])=>`<option value="${esc(n)}">`).join("")}</datalist></label>
+    <label class="f sv">RUC del cliente<input id="vRuc" class="mono" inputmode="numeric" maxlength="11" value="${esc(v.cliente.ruc)}"></label>
+    <label class="f">Galones (ticket del contómetro)<input type="number" step="any" min="0" id="vGal" class="mono" value="${esc(v.galones)}"></label>
+    <label class="f sv">Precio de venta por galón (con impuestos)<input type="number" step="0.0001" min="0" id="vPre" class="mono" value="${esc(v.precioGal)}" placeholder="0.0000"></label>
+    <label class="f">Costo por galón (con impuestos)<input type="number" step="0.0001" min="0" id="vCos" class="mono" value="${esc(v.costoGal)}" placeholder="0.0000"><span class="small" id="vCosInfo"></span></label>
     <label class="f">Unidad que descargó<select id="vUni"><option value="">— Sin unidad —</option>${glpU.map(u=>`<option value="${u.id}" ${u.id===v.unidadId?"selected":""}>${esc(unidadTxt(u))}</option>`).join("")}</select></label>
-    <label class="f">Código SCOP de venta<input id="vScop" class="mono" inputmode="numeric" value="${esc(v.scop.codigo)}" placeholder="Código de autorización"></label>
+    <label class="f">Código SCOP<input id="vScop" class="mono" inputmode="numeric" value="${esc(v.scop.codigo)}" placeholder="Código de autorización"></label>
     <label class="f">Estado del SCOP<select id="vScopE"><option value="pendiente" ${v.scop.estado==="pendiente"?"selected":""}>Pendiente</option><option value="generado" ${v.scop.estado==="generado"?"selected":""}>Generado</option><option value="cerrado" ${v.scop.estado==="cerrado"?"selected":""}>Cerrado</option></select></label>
-    <label class="f">Comprobante<select id="vCTip">${["Factura","Boleta","Guía de remisión","Sin comprobante"].map(t=>`<option ${v.comprobante.tipo===t?"selected":""}>${t}</option>`).join("")}</select></label>
-    <label class="f">Serie<input id="vCSer" class="mono" value="${esc(v.comprobante.serie)}" placeholder="F001"></label>
-    <label class="f">Número<input id="vCNum" class="mono" value="${esc(v.comprobante.numero)}"></label>
-    <label class="f">Cobro<select id="vCob"><option value="pendiente" ${v.cobro!=="cobrado"?"selected":""}>Por cobrar</option><option value="cobrado" ${v.cobro==="cobrado"?"selected":""}>Cobrado</option></select></label>
+    <label class="f sv">Comprobante<select id="vCTip">${["Factura","Boleta","Guía de remisión","Sin comprobante"].map(t=>`<option ${v.comprobante.tipo===t?"selected":""}>${t}</option>`).join("")}</select></label>
+    <label class="f sv">Serie<input id="vCSer" class="mono" value="${esc(v.comprobante.serie)}" placeholder="F001"></label>
+    <label class="f sv">Número<input id="vCNum" class="mono" value="${esc(v.comprobante.numero)}"></label>
+    <label class="f sv">Cobro<select id="vCob"><option value="pendiente" ${v.cobro!=="cobrado"?"selected":""}>Por cobrar</option><option value="cobrado" ${v.cobro==="cobrado"?"selected":""}>Cobrado</option></select></label>
     <label class="f">Estado<select id="vEst"><option ${v.estado!=="Anulada"?"selected":""}>Registrada</option><option ${v.estado==="Anulada"?"selected":""}>Anulada</option></select></label>
     <label class="f">Notas<input id="vNot" value="${esc(v.notas)}"></label>
    </div></form>
-   <div class="card" style="padding:14px"><dl class="kv"><dt>Total de la venta</dt><dd class="num"><b id="vTot">—</b></dd><dt>Costo de lo vendido</dt><dd class="num" id="vCT">—</dd><dt>Ganancia estimada</dt><dd class="num" id="vGan">—</dd><dt>Equivale a</dt><dd class="num muted" id="vKg">—</dd></dl></div>
+   <div class="card" style="padding:14px"><dl class="kv"><dt class="sv">Total de la venta</dt><dd class="num sv"><b id="vTot">—</b></dd><dt>Costo de lo que sale</dt><dd class="num" id="vCT">—</dd><dt class="sv">Ganancia real (sin IGV)</dt><dd class="num sv" id="vGan">—</dd><dt class="sv">Ganancia bruta (con IGV)</dt><dd class="num muted sv" id="vGanB">—</dd><dt>Equivale a</dt><dd class="num muted" id="vKg">—</dd></dl></div>
    <div class="checks" id="vChecks"></div>
    <div class="row between">${selfId?'<button class="btn danger" id="vDel">Eliminar</button>':"<span></span>"}<div class="row"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="vSave">Guardar venta</button></div></div>`,
   m=>{
     const autoCosto=()=>{ const co=costoGlpGal($("#vFec",m).value||today()); if(!costoManual) $("#vCos",m).value=co.costo?(Math.round(co.costo*10000)/10000).toFixed(4):""; $("#vCosInfo",m).textContent=co.costo?`Promedio ${co.base==="facturas"?"facturado":"cotizado"} hasta la fecha: ${money4(co.costo)}/gal${costoManual?" (lo cambiaste a mano)":""}`:"Sin compras de GLP registradas: escribe el costo a mano."; };
-    const calc=()=>{ const g=num($("#vGal",m).value), p=num($("#vPre",m).value), c=num($("#vCos",m).value), out=[];
+    const prop=()=>$("#vDest",m).value==="propio";
+    const modo=()=>{ $$(".sv",m).forEach(el=>el.style.display=prop()?"none":""); $("#vTit",m).textContent=`${selfId?"Editar":"Registrar"} ${prop()?"descarga a tu tanque":"venta de GLP"}`; $("#vSave",m).textContent=prop()?"Guardar descarga":"Guardar venta"; };
+    const calc=()=>{ const g=num($("#vGal",m).value), p=num($("#vPre",m).value), c=num($("#vCos",m).value), out=[], ratio=costoGlpGal($("#vFec",m).value||today()).ratio;
       $("#vTot",m).textContent=g&&p?money(g*p):"—"; $("#vCT",m).textContent=g&&c?money(g*c):"—";
-      const gan=g&&p&&c?g*(p-c):null; $("#vGan",m).textContent=gan===null?"—":`${money(gan)} (${money4(p-c)}/gal)`; $("#vGan",m).className="num "+(gan===null?"":gan<0?"neg":"pos");
+      const gan=g&&p&&c?g*(p/(1+IGV)-c*ratio):null, ganB=g&&p&&c?g*(p-c):null;
+      $("#vGan",m).textContent=gan===null?"—":`${money(gan)} (${money4(gan/g)}/gal)`; $("#vGan",m).className="num sv "+(gan===null?"":gan<0?"neg":"pos");
+      $("#vGanB",m).textContent=ganB===null?"—":money(ganB);
       $("#vKg",m).textContent=g?`${qty(Math.round(g*glpF()))} kg (factor ${glpF()} kg/gal)`:"—";
-      if(!g) out.push(["warn","Indica los galones vendidos."]);
+      if(!g) out.push(["warn",prop()?"Indica los galones del ticket del contómetro.":"Indica los galones vendidos."]);
       const u=unidad($("#vUni",m).value); if(u&&g>usableCaps(u)[0]) out.push(["warn",`Supera la carga máxima de la unidad (${qty(usableCaps(u)[0])} gal).`]);
       const st=stockGlp(); const disp=st.disponible+(selfId?num(v0.galones):0); if(g&&g>disp+0.5) out.push(["warn",`Supera el GLP disponible estimado (${qty(Math.round(disp))} gal). Revisa que todas las compras de GLP estén registradas.`]);
-      if(p&&c&&p<c) out.push(["bad","El precio de venta es menor que el costo: esta venta da pérdida."]);
-      const code=$("#vScop",m).value.trim(); if(code){ const dup=S.ventas.find(x=>x.id!==selfId&&x.scop&&x.scop.codigo===code); if(dup) out.push(["bad",`El SCOP ${code} ya está en la venta del ${fdate(dup.fecha)}.`]); }
+      if(!prop()&&p&&c&&p<c) out.push(["bad","El precio de venta es menor que el costo: esta venta da pérdida."]);
+      const code=$("#vScop",m).value.trim(); if(code){ const dup=S.ventas.find(x=>x.id!==selfId&&x.scop&&x.scop.codigo===code); if(dup) out.push(["bad",`El SCOP ${code} ya está registrado (${esSalidaPropia(dup)?"descarga":"venta"} del ${fdate(dup.fecha)}).`]); }
       $("#vChecks",m).innerHTML=out.map(([l,t])=>`<div class="${l}">${esc(t)}</div>`).join(""); return out; };
-    autoCosto(); calc();
+    autoCosto(); modo(); calc();
+    $("#vDest",m).addEventListener("change",()=>{ modo(); calc(); });
     $("#vFec",m).addEventListener("change",()=>{ autoCosto(); calc(); });
     $("#vCos",m).addEventListener("input",()=>{ costoManual=true; calc(); $("#vCosInfo",m).textContent="Costo escrito a mano."; });
     $("#fv",m).addEventListener("input",calc); $("#fv",m).addEventListener("change",calc);
     $("#vCli",m).addEventListener("change",()=>{ const hit=clientesConocidos().find(([n])=>n===$("#vCli",m).value); if(hit&&!$("#vRuc",m).value) $("#vRuc",m).value=hit[1]; });
-    if(selfId) $("#vDel",m).addEventListener("click",()=>confirmBox("¿Eliminar esta venta?",async()=>{ await remove("ventas",selfId); closeModal(); toast("Venta eliminada."); }));
+    if(selfId) $("#vDel",m).addEventListener("click",()=>confirmBox("¿Eliminar este registro?",async()=>{ await remove("ventas",selfId); closeModal(); toast("Venta eliminada."); }));
     $("#vSave",m).addEventListener("click",async e=>{
       const ch=calc(), g=num($("#vGal",m).value), p=num($("#vPre",m).value), fecha=$("#vFec",m).value;
-      if(!fechaOk(fecha)||!g||!p||!$("#vCli",m).value.trim()){ toast("Completa fecha, cliente, galones y precio de venta."); return; }
+      const esP=prop();
+      if(esP){ if(!fechaOk(fecha)||!g){ toast("Completa la fecha y los galones descargados."); return; } }
+      else if(!fechaOk(fecha)||!g||!p||!$("#vCli",m).value.trim()){ toast("Completa fecha, cliente, galones y precio de venta."); return; }
       if(ch.some(([l,t])=>l==="bad"&&t.startsWith("El SCOP"))){ toast("Ese SCOP de venta ya está registrado."); return; }
-      const ruc=$("#vRuc",m).value.trim(); if(ruc && !/^\d{11}$/.test(ruc)){ toast("El RUC del cliente debe tener 11 dígitos."); return; }
+      const ruc=esP?"":$("#vRuc",m).value.trim(); if(ruc && !/^\d{11}$/.test(ruc)){ toast("El RUC del cliente debe tener 11 dígitos."); return; }
       const u=unidad($("#vUni",m).value); let scopE=$("#vScopE",m).value; const code=$("#vScop",m).value.trim(); if(code&&scopE==="pendiente") scopE="generado";
       e.target.disabled=true;
       try{
         const {id,...rest}=v;
-        await save("ventas",selfId||null,{...rest, fecha, cliente:{nombre:$("#vCli",m).value.trim(), ruc}, galones:g, precioGal:Math.round(p*10000)/10000, costoGal:Math.round(num($("#vCos",m).value)*10000)/10000, costoManual,
+        const cos=num($("#vCos",m).value), ratio=costoGlpGal(fecha).ratio;
+        await save("ventas",selfId||null,{...rest, destino:esP?"propio":"cliente", fecha, cliente:esP?{nombre:"Descarga a tanque propio",ruc:""}:{nombre:$("#vCli",m).value.trim(), ruc}, galones:g, precioGal:esP?0:Math.round(p*10000)/10000, costoGal:Math.round(cos*10000)/10000, costoNetoGal:Math.round(cos*ratio*10000)/10000, costoManual,
           unidadId:u?u.id:"", unidad:u?{nombre:u.nombre, placa:u.placa, propiedad:u.propiedad}:null, scop:{codigo:code, estado:scopE},
-          comprobante:{tipo:$("#vCTip",m).value, serie:$("#vCSer",m).value.trim().toUpperCase(), numero:$("#vCNum",m).value.trim()}, cobro:$("#vCob",m).value, estado:$("#vEst",m).value, notas:$("#vNot",m).value.trim(), creado:v.creado||new Date().toISOString()});
-        FV.mes=fecha.slice(0,7); closeModal(); toast("Venta registrada.");
+          comprobante:{tipo:$("#vCTip",m).value, serie:$("#vCSer",m).value.trim().toUpperCase(), numero:$("#vCNum",m).value.trim()}, cobro:esP?"cobrado":$("#vCob",m).value, estado:$("#vEst",m).value, notas:$("#vNot",m).value.trim(), creado:v.creado||new Date().toISOString()});
+        FV.mes=fecha.slice(0,7); closeModal(); toast(esP?"Descarga registrada.":"Venta registrada.");
       }catch(_){ e.target.disabled=false; }
     });
   });
@@ -2008,7 +2155,7 @@ function repData(){
   const provOk=pid=>!REP.prov||pid===REP.prov;
   const compras0=S.compras.filter(c=>inR(c.fecha) && provOk(c.proveedorId) && (!REP.tipo||(c.tipo==="glp"?"glp":"liquidos")===REP.tipo) && uOk(c) && pOk(c) && eOk(c));
   const lines=[];
-  const mk=(c,f,prod,q,u,extra)=>{ const d=qDisp(prod,q,u,REP.glpU), fac=f?facTotal(f):0; return {fecha:c?c.fecha:f.fecha, compra:c, factura:f, proveedorId:c?c.proveedorId:f.proveedorId, proveedor:provName(c?c.proveedorId:f.proveedorId), producto:prod, isG:isGlp(prod), q:d.q, u:d.u, facturado:fac, perc:f?num(f.percepcion):0, precioReal:f&&d.q?fac/d.q:0, estado:c?c.estado:"Sin compra vinculada", ...extra}; };
+  const mk=(c,f,prod,q,u,extra)=>{ const pz=c&&isGlp(prod)&&glpItems(c).length===1?pesajeDe(c):null; const d=pz?(REP.glpU==="gal"?{q:pz.gal,u:"gal"}:{q:pz.kg,u:"kg"}):qDisp(prod,q,u,REP.glpU), fac=f?facTotal(f):0, galG=isGlp(prod)?(pz?pz.gal:toGal(q,u)):0; return {galG, pesaje:!!pz, fecha:c?c.fecha:f.fecha, compra:c, factura:f, proveedorId:c?c.proveedorId:f.proveedorId, proveedor:provName(c?c.proveedorId:f.proveedorId), producto:prod, isG:isGlp(prod), q:d.q, u:d.u, facturado:fac, perc:f?num(f.percepcion):0, precioReal:f&&d.q?fac/d.q:0, estado:c?c.estado:"Sin compra vinculada", ...extra}; };
   compras0.forEach(c=>{ const ss=scopsOf(c); (c.items||[]).forEach((i,k)=>{
     if(REP.prod && i.producto!==REP.prod) return;
     const s=ss[k]||{}, f=facturaDe(c.id,i.producto), est=s.estado==="cerrado"?"cerrado":s.codigo?"generado":"pendiente";
@@ -2049,6 +2196,7 @@ function repData(){
     scopsOf(c).forEach((s,k)=>{ const it=(c.items||[])[k]; if(REP.prod&&s.producto!==REP.prod) return; const d=it?qDisp(it.producto,it.cantidad,unitOf(it.producto,it.unidad),REP.glpU):{q:0,u:""};
       if(!s.codigo) pend.push({lvl:"warn", tipo:"SCOP por generar", c, f:c.fecha, prov:c.proveedorId, prod:s.producto, q:d.q, u:d.u, det:"Falta registrar el código SCOP de carga"});
       else if(s.estado!=="cerrado") pend.push({lvl:c.estado==="Recibida"?"bad":"warn", tipo:c.estado==="Recibida"?"SCOP sin cerrar (ya recibido)":"SCOP abierto", c, f:c.fecha, prov:c.proveedorId, prod:s.producto, q:d.q, u:d.u, det:`SCOP ${s.codigo}`}); });
+    if(c.tipo==="glp" && glpItems(c).length && !pesajeDe(c) && (!REP.prod||isGlp(REP.prod))) pend.push({lvl:"warn", tipo:"Hoja de pesaje pendiente", c, f:c.fecha, prov:c.proveedorId, prod:glpItems(c)[0].producto, q:0, u:"", det:"Registra los kg y galones de la hoja de pesaje en la compra"});
     (c.items||[]).forEach(i=>{ if(REP.prod&&i.producto!==REP.prod) return; if(!facturaDe(c.id,i.producto)){ const d=qDisp(i.producto,i.cantidad,unitOf(i.producto,i.unidad),REP.glpU); pend.push({lvl:"warn", tipo:"Factura pendiente", c, f:c.fecha, prov:c.proveedorId, prod:i.producto, q:d.q, u:d.u, det:"Aún no se registra la factura de este producto"}); } });
   });
   S.facturas.filter(f=>provOk(f.proveedorId)).forEach(f=>{
@@ -2058,9 +2206,10 @@ function repData(){
   });
   S.depositos.filter(d=>provOk(d.proveedorId)&&!fechaOk(d.fecha)).forEach(d=>pend.push({lvl:"bad", tipo:"Depósito sin fecha válida", dep:d, f:"", prov:d.proveedorId, prod:"", q:0, u:"", det:`Op. ${d.nroOperacion||"s/n"} por ${money(d.monto)}`}));
   const tot={liq:lines.filter(l=>!l.isG).reduce((a,l)=>a+l.q,0), glp:lines.filter(l=>l.isG).reduce((a,l)=>a+l.q,0), fac:facs.reduce((a,f)=>a+facTotal(f),0), perc:facs.reduce((a,f)=>a+num(f.percepcion),0), dep:deps.reduce((a,d)=>a+num(d.monto),0)};
-  const ventas=REP.tipo==="liquidos"||REP.prov||REP.prod&&!isGlp(REP.prod)?[]:S.ventas.filter(v=>v.estado!=="Anulada"&&inR(v.fecha)&&(!REP.unidad||(REP.unidad==="sin"?!v.unidadId:v.unidadId===REP.unidad))).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
-  const vt={gal:ventas.reduce((a,v)=>a+num(v.galones),0), total:ventas.reduce((a,v)=>a+ventaTotal(v),0), costo:ventas.reduce((a,v)=>a+num(v.galones)*num(v.costoGal),0), gan:ventas.reduce((a,v)=>a+ventaGanancia(v),0), porCobrar:ventas.filter(v=>v.cobro!=="cobrado").reduce((a,v)=>a+ventaTotal(v),0)};
-  const glpCompradoGal=lines.filter(l=>l.isG).reduce((a,l)=>a+(l.u==="kg"?l.q/glpF():l.q),0);
+  const salidasP=REP.tipo==="liquidos"||REP.prov||REP.prod&&!isGlp(REP.prod)?[]:S.ventas.filter(v=>v.estado!=="Anulada"&&esSalidaPropia(v)&&inR(v.fecha));
+  const ventas=REP.tipo==="liquidos"||REP.prov||REP.prod&&!isGlp(REP.prod)?[]:S.ventas.filter(v=>esVenta(v)&&inR(v.fecha)&&(!REP.unidad||(REP.unidad==="sin"?!v.unidadId:v.unidadId===REP.unidad))).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
+  const vt={gal:ventas.reduce((a,v)=>a+num(v.galones),0), total:ventas.reduce((a,v)=>a+ventaTotal(v),0), costo:ventas.reduce((a,v)=>a+num(v.galones)*num(v.costoGal),0), gan:ventas.reduce((a,v)=>a+ventaGanancia(v),0), ganB:ventas.reduce((a,v)=>a+ventaGananciaBruta(v),0), propio:salidasP.reduce((a,v)=>a+num(v.galones),0), porCobrar:ventas.filter(v=>v.cobro!=="cobrado").reduce((a,v)=>a+ventaTotal(v),0)};
+  const glpCompradoGal=lines.filter(l=>l.isG).reduce((a,l)=>a+l.galG,0);
   const porCliente=[...ventas.reduce((m,v)=>{ const k=(v.cliente&&v.cliente.nombre)||"Sin nombre"; const g=m.get(k)||{k, ruc:(v.cliente&&v.cliente.ruc)||"", n:0, gal:0, total:0, gan:0, porCobrar:0}; g.n++; g.gal+=num(v.galones); g.total+=ventaTotal(v); g.gan+=ventaGanancia(v); if(v.cobro!=="cobrado") g.porCobrar+=ventaTotal(v); m.set(k,g); return m; },new Map()).values()];
   return {ventas, vt, glpCompradoGal, porCliente, compras, lines, deps, facs, prods, tot, porProv:grp(l=>l.proveedorId), porProd:grp(l=>l.producto), porMes:grp(l=>String(l.fecha).slice(0,7)).sort((a,b)=>a.k.localeCompare(b.k)), porUnidad:grp(l=>l.compra?(l.compra.unidadId||"__sin"):"__sin"), cuenta, porCompra, pend, hayGlp:lines.some(l=>l.isG), hayLiq:lines.some(l=>!l.isG)};
 }
@@ -2135,13 +2284,13 @@ function vReportes(){
       <div class="card kpi"><div class="lab"><span>GLP vendido</span></div><div class="big">${qty(Math.round(R.vt.gal))} <span style="font-size:14px;color:var(--muted)">gal</span></div><div class="small muted">${R.ventas.length} venta(s) · ≈ ${qty(Math.round(R.vt.gal*glpF()))} kg</div></div>
       <div class="card kpi"><div class="lab"><span>Total vendido</span></div><div class="big">${money(R.vt.total)}</div><div class="small muted">${R.vt.gal?`Precio promedio ${money4(R.vt.total/R.vt.gal)}/gal`:"—"}</div></div>
       <div class="card kpi"><div class="lab"><span>Costo de lo vendido</span></div><div class="big">${money(R.vt.costo)}</div><div class="small muted">${R.vt.gal?`Costo promedio ${money4(R.vt.costo/R.vt.gal)}/gal`:"—"}</div></div>
-      <div class="card kpi"><div class="lab"><span>Ganancia estimada</span></div><div class="big ${R.vt.gan<0?"neg":"pos"}">${money(R.vt.gan)}</div><div class="small muted">${R.vt.gal?`${money4(R.vt.gan/R.vt.gal)} por galón · ${R.vt.total?Math.round(R.vt.gan/R.vt.total*1000)/10:0}% de margen`:"—"}</div></div>
-      <div class="card kpi"><div class="lab"><span>GLP comprado vs. vendido</span></div><div class="big" style="font-size:20px">${qty(Math.round(R.glpCompradoGal))} / ${qty(Math.round(R.vt.gal))} gal</div><div class="small muted">Diferencia del periodo ${qty(Math.round(R.glpCompradoGal-R.vt.gal))} gal</div></div>
+      <div class="card kpi"><div class="lab"><span>Ganancia real (sin IGV)</span></div><div class="big ${R.vt.gan<0?"neg":"pos"}">${money(R.vt.gan)}</div><div class="small muted">${R.vt.gal?`${money4(R.vt.gan/R.vt.gal)} por galón · ${Math.round(margenReal(R.vt.gan,R.vt.total)*1000)/10}% de margen<br>Bruta con IGV (referencia): ${money(R.vt.ganB)}`:"—"}</div></div>
+      <div class="card kpi"><div class="lab"><span>GLP comprado vs. salidas</span></div><div class="big" style="font-size:20px">${qty(Math.round(R.glpCompradoGal))} / ${qty(Math.round(R.vt.gal+R.vt.propio))} gal</div><div class="small muted">Vendido ${qty(Math.round(R.vt.gal))} + a tu tanque ${qty(Math.round(R.vt.propio))} · diferencia ${qty(Math.round(R.glpCompradoGal-R.vt.gal-R.vt.propio))} gal</div></div>
       <div class="card kpi"><div class="lab"><span>Por cobrar</span></div><div class="big" style="font-size:22px;color:${R.vt.porCobrar?"var(--warn)":"var(--ok)"}">${money(R.vt.porCobrar)}</div><div class="small muted">De las ventas del periodo</div></div>
     </div>
-    <section class="card"><h3>Ventas por cliente</h3>${R.porCliente.length?tbl(`<th>Cliente</th><th>RUC</th><th class="n">Ventas</th><th class="n">Galones</th><th class="n">Total vendido</th><th class="n">Ganancia</th><th class="n">Por cobrar</th>`,
+    <section class="card"><h3>Ventas por cliente</h3>${R.porCliente.length?tbl(`<th>Cliente</th><th>RUC</th><th class="n">Ventas</th><th class="n">Galones</th><th class="n">Total vendido</th><th class="n">Ganancia real</th><th class="n">Por cobrar</th>`,
       R.porCliente.map(g=>`<tr><td>${esc(g.k)}</td><td class="mono">${esc(g.ruc||"—")}</td><td class="n">${g.n}</td><td class="n">${qty(Math.round(g.gal))}</td><td class="n">${money(g.total)}</td><td class="n ${g.gan<0?"neg":"pos"}">${money(g.gan)}</td><td class="n">${money(g.porCobrar)}</td></tr>`).join("")):'<div class="empty">Sin ventas de GLP en el periodo.</div>'}</section>
-    <section class="card"><h3>Detalle de ventas de GLP</h3><p class="small muted">Costo por galón = promedio de tus compras de GLP facturadas hasta la fecha de cada venta (con impuestos), convertidas a galones con ${glpF()} kg/gal.</p>${R.ventas.length?tbl(`<th>Fecha</th><th>Cliente</th><th class="n">Galones</th><th class="n">Precio venta</th><th class="n">Total</th><th class="n">Costo/gal</th><th class="n">Ganancia</th><th>SCOP de venta</th><th>Comprobante</th><th>Unidad</th><th>Cobro</th>`,
+    <section class="card"><h3>Detalle de ventas de GLP</h3><p class="small muted">Costo por galón = promedio de tus compras de GLP facturadas hasta la fecha de cada venta (con impuestos), con los galones de la hoja de pesaje (o ${glpF()} kg/gal si falta la hoja). Ganancia real = sin IGV y sin percepción.</p>${R.ventas.length?tbl(`<th>Fecha</th><th>Cliente</th><th class="n">Galones</th><th class="n">Precio venta</th><th class="n">Total</th><th class="n">Costo/gal</th><th class="n">Ganancia real</th><th>SCOP de venta</th><th>Comprobante</th><th>Unidad</th><th>Cobro</th>`,
       R.ventas.map(v=>`<tr data-venta="${v.id}" style="cursor:pointer"><td>${fdate(v.fecha)}</td><td>${esc((v.cliente&&v.cliente.nombre)||"—")}</td><td class="n">${qty(v.galones)}</td><td class="n">${money4(v.precioGal)}</td><td class="n">${money(ventaTotal(v))}</td><td class="n muted">${money4(v.costoGal)}</td><td class="n ${ventaGanancia(v)<0?"neg":"pos"}">${money(ventaGanancia(v))}</td><td><span class="mono small">${esc((v.scop&&v.scop.codigo)||"")}</span> ${scopVentaPill(v)}</td><td class="mono small">${v.comprobante&&v.comprobante.numero?esc(`${v.comprobante.serie||""}-${v.comprobante.numero}`):"—"}</td><td class="small">${esc((v.unidad&&v.unidad.nombre)||"—")}</td><td>${v.cobro==="cobrado"?'<span class="pill p-ok">Cobrado</span>':'<span class="pill p-warn">Por cobrar</span>'}</td></tr>`).join(""),
       `<tr><td colspan="2"><b>Total</b></td><td class="n"><b>${qty(Math.round(R.vt.gal))}</b></td><td></td><td class="n"><b>${money(R.vt.total)}</b></td><td></td><td class="n"><b class="${R.vt.gan<0?"neg":"pos"}">${money(R.vt.gan)}</b></td><td colspan="4"></td></tr>`):'<div class="empty">Sin ventas de GLP en el periodo.</div>'}</section>`;
   else if(vista==="movimientos") body=`<section class="card"><h3>Depósitos del periodo</h3><p class="small muted">${notaBase()}</p>${R.deps.length?tbl(`<th>Fecha</th><th>Proveedor</th><th>Banco</th><th>N° operación</th><th class="n">Monto</th><th>Compra</th><th>Validación</th>`,
@@ -2201,7 +2350,7 @@ function excelReporte(){
     [{v:"Total facturado (incluye percepción)",s:ST.key},{v:r2(T.fac),s:ST.money},{v:`${R.facs.length} factura(s)`,s:ST.text}],
     [{v:"Percepción incluida (referencial)",s:ST.key},{v:r2(T.perc),s:ST.money},{v:"Ya está dentro del total facturado",s:ST.text}],
     [{v:"Depositado",s:ST.key},{v:r2(T.dep),s:ST.money},{v:`${R.deps.length} depósito(s)`,s:ST.text}],
-    ...(R.ventas.length?[[{v:"GLP vendido (gal)",s:ST.key},{v:Math.round(R.vt.gal*1000)/1000,s:ST.gal},{v:`${R.ventas.length} venta(s)`,s:ST.text}],[{v:"Total vendido",s:ST.key},{v:r2(R.vt.total),s:ST.money},{v:"",s:ST.text}],[{v:"Ganancia estimada de ventas GLP",s:ST.key},{v:r2(R.vt.gan),s:ST.saldo},{v:R.vt.total?`${Math.round(R.vt.gan/R.vt.total*1000)/10}% de margen`:"",s:ST.text}]]:[]),
+    ...(R.ventas.length?[[{v:"GLP vendido (gal)",s:ST.key},{v:Math.round(R.vt.gal*1000)/1000,s:ST.gal},{v:`${R.ventas.length} venta(s)`,s:ST.text}],[{v:"Total vendido",s:ST.key},{v:r2(R.vt.total),s:ST.money},{v:"",s:ST.text}],[{v:"Ganancia real de ventas GLP (sin IGV)",s:ST.key},{v:r2(R.vt.gan),s:ST.saldo},{v:R.vt.total?`${Math.round(margenReal(R.vt.gan,R.vt.total)*1000)/10}% de margen`:"",s:ST.text}],[{v:"Ganancia bruta con IGV (referencia)",s:ST.key},{v:r2(R.vt.ganB),s:ST.saldo},{v:"",s:ST.text}],[{v:"GLP descargado a tu tanque (gal)",s:ST.key},{v:Math.round(R.vt.propio*1000)/1000,s:ST.gal},{v:"",s:ST.text}]]:[]),
     [{v:"Pendientes y revisión",s:ST.key},{v:R.pend.length,s:ST.int},{v:"Ver hoja Pendientes",s:ST.text}],
     [],[{v:"Saldo por proveedor",s:ST.section}],
     [{v:"Proveedor",s:ST.head},{v:"Saldo al inicio",s:ST.head},{v:"Depósitos",s:ST.head},{v:"Facturas",s:ST.head},{v:"Saldo al cierre",s:ST.head}],
@@ -2230,9 +2379,9 @@ function excelReporte(){
       R.deps.map(d=>{ const c=S.compras.find(x=>x.id===d.compraId); return [fechaOk(d.fecha)?d.fecha:"",d.hora||"",provName(d.proveedorId),d.banco||"",d.nroOperacion||"",num(d.monto),d.moneda||"PEN",c?c.fecha:"",d.estadoValidacion==="validado"?"Validado":"Observado",(d.observaciones||[]).join(" · ")]; })),
     X.table("Facturas","FACTURAS",sub+" · "+notaBase(),[{h:"Fecha",t:"date",w:11},{h:"Proveedor",w:26},{h:"RUC",w:14},{h:"Producto",w:20},{h:"Serie",w:8},{h:"Número",w:10},{h:"Cantidad",t:"gal",w:11},{h:"Unidad",w:8},{h:"Percepción (ref.)",t:"money",w:13,sum:1},{h:"Total facturado",t:"money",w:16,sum:1},{h:"Fecha de la compra",t:"date",w:12},{h:"SCOP del producto",w:15}],
       R.facs.map(f=>{ const c=S.compras.find(x=>x.id===f.compraId), s=c?scopsOf(c).find(z=>z.producto===f.producto):null, d=qDisp(f.producto||"",f.galones,unitOf(f.producto||"",f.unidad),GU); return [fechaOk(f.fecha)?f.fecha:"",provName(f.proveedorId),prov(f.proveedorId)?.ruc||"",f.producto||"",f.serie,f.numero,num(f.galones)?Math.round(d.q*1000)/1000:"",d.u,num(f.percepcion),facTotal(f),c?c.fecha:"",s?s.codigo:""]; })),
-    ...(R.ventas.length?[X.table("Ventas GLP","VENTAS DE GLP (EN GALONES)",sub+` · Costo/gal = promedio de compras de GLP facturadas hasta la fecha de venta; factor ${glpF()} kg/gal`,[{h:"Fecha",t:"date",w:11},{h:"Cliente",w:30},{h:"RUC cliente",w:14},{h:"Galones",t:"gal",w:11,sum:1},{h:"Equivale a kg",t:"gal",w:12,sum:1},{h:"Precio venta (S/ x gal)",t:"price",w:14},{h:"Total venta",t:"money",w:15,sum:1},{h:"Costo (S/ x gal)",t:"price",w:14},{h:"Costo de lo vendido",t:"money",w:15,sum:1},{h:"Ganancia",t:"saldo",w:15,sum:1},{h:"Margen",t:"pct",w:9},{h:"SCOP de venta",w:15},{h:"Estado SCOP",w:11},{h:"Comprobante",w:18},{h:"Unidad",w:24},{h:"Cobro",w:10}],
-      R.ventas.map(v=>[v.fecha,(v.cliente&&v.cliente.nombre)||"",(v.cliente&&v.cliente.ruc)||"",num(v.galones),Math.round(num(v.galones)*glpF()*1000)/1000,num(v.precioGal),ventaTotal(v),num(v.costoGal),r2(num(v.galones)*num(v.costoGal)),ventaGanancia(v),ventaTotal(v)?ventaGanancia(v)/ventaTotal(v):"",(v.scop&&v.scop.codigo)||"",{pendiente:"Pendiente",generado:"Abierto",cerrado:"Cerrado"}[(v.scop&&v.scop.estado)||"pendiente"],v.comprobante&&v.comprobante.numero?`${v.comprobante.tipo||""} ${v.comprobante.serie||""}-${v.comprobante.numero}`:"",(v.unidad&&v.unidad.nombre)||"",v.cobro==="cobrado"?"Cobrado":"Por cobrar"])),
-      X.table("Ventas por cliente","VENTAS DE GLP POR CLIENTE",sub,[{h:"Cliente",w:30},{h:"RUC",w:14},{h:"Ventas",t:"int",w:9,sum:1},{h:"Galones",t:"gal",w:12,sum:1},{h:"Total vendido",t:"money",w:15,sum:1},{h:"Ganancia",t:"saldo",w:15,sum:1},{h:"Por cobrar",t:"money",w:15,sum:1}],
+    ...(R.ventas.length?[X.table("Ventas GLP","VENTAS DE GLP (EN GALONES)",sub+` · Costo/gal = promedio de compras de GLP facturadas hasta la fecha de venta; factor ${glpF()} kg/gal`,[{h:"Fecha",t:"date",w:11},{h:"Cliente",w:30},{h:"RUC cliente",w:14},{h:"Galones",t:"gal",w:11,sum:1},{h:"Equivale a kg",t:"gal",w:12,sum:1},{h:"Precio venta (S/ x gal)",t:"price",w:14},{h:"Total venta",t:"money",w:15,sum:1},{h:"Costo (S/ x gal)",t:"price",w:14},{h:"Costo de lo vendido",t:"money",w:15,sum:1},{h:"Ganancia real (sin IGV)",t:"saldo",w:15,sum:1},{h:"Margen real",t:"pct",w:9},{h:"SCOP de venta",w:15},{h:"Estado SCOP",w:11},{h:"Comprobante",w:18},{h:"Unidad",w:24},{h:"Cobro",w:10}],
+      R.ventas.map(v=>[v.fecha,(v.cliente&&v.cliente.nombre)||"",(v.cliente&&v.cliente.ruc)||"",num(v.galones),Math.round(num(v.galones)*glpF()*1000)/1000,num(v.precioGal),ventaTotal(v),num(v.costoGal),r2(num(v.galones)*num(v.costoGal)),ventaGanancia(v),ventaTotal(v)?margenReal(ventaGanancia(v),ventaTotal(v)):"",(v.scop&&v.scop.codigo)||"",{pendiente:"Pendiente",generado:"Abierto",cerrado:"Cerrado"}[(v.scop&&v.scop.estado)||"pendiente"],v.comprobante&&v.comprobante.numero?`${v.comprobante.tipo||""} ${v.comprobante.serie||""}-${v.comprobante.numero}`:"",(v.unidad&&v.unidad.nombre)||"",v.cobro==="cobrado"?"Cobrado":"Por cobrar"])),
+      X.table("Ventas por cliente","VENTAS DE GLP POR CLIENTE",sub,[{h:"Cliente",w:30},{h:"RUC",w:14},{h:"Ventas",t:"int",w:9,sum:1},{h:"Galones",t:"gal",w:12,sum:1},{h:"Total vendido",t:"money",w:15,sum:1},{h:"Ganancia real",t:"saldo",w:15,sum:1},{h:"Por cobrar",t:"money",w:15,sum:1}],
       R.porCliente.map(g=>[g.k,g.ruc,g.n,Math.round(g.gal*1000)/1000,r2(g.total),r2(g.gan),r2(g.porCobrar)]))]:[]),
     X.table("Pendientes","PENDIENTES Y REVISIÓN DE DATOS",sub,[{h:"Tipo",w:28},{h:"Fecha",t:"date",w:11},{h:"Proveedor",w:26},{h:"Producto",w:20},{h:"Cantidad",t:"gal",w:11},{h:"Unidad",w:8},{h:"Detalle",t:"w",w:50}],
       R.pend.map(x=>[x.tipo,x.f||"",provName(x.prov),x.prod||"",x.q||"",x.q?x.u:"",x.det])),
@@ -2243,10 +2392,11 @@ function excelReporte(){
 /* ---- Copias de seguridad ---- */
 function vRespaldo(){
   const pub=location.protocol!=="file:";
-  return `<div class="head"><div><h2>Nube, instalación y copias</h2><p>Tus datos se guardan en cada equipo. Conecta tu <b>nube propia de Google</b> (gratis) para usar los mismos datos en la PC y en el celular, con copia automática en tu Drive.</p></div></div>
+  return `<div class="head"><div><h2>Nube, seguridad y copias</h2><p>Tus datos se guardan en cada equipo. Conecta tu <b>nube propia de Google</b> (gratis) para usar los mismos datos en la PC y en el celular, con copia automática en tu Drive.</p></div></div>
   <div class="grid g2">
    <div class="card" style="grid-column:1/-1;border-color:${cloudOn()?"var(--ok)":"var(--accent)"}"><div class="row between"><h3>${ic("cloud","currentColor",18)} Sincronización PC ↔ celular (tu cuenta de Google)</h3>${cloudOn()?`<span class="pill ${cloudState==="error"?"p-bad":"p-ok"}">${cloudState==="error"?"Con error":"Conectada"}</span>`:'<span class="pill p-warn">Sin conectar</span>'}</div>
-    ${cloudOn()?`<p class="small">Último envío/recepción: <b>${lastCloudSave?new Date(lastCloudSave).toLocaleString("es-PE"):"—"}</b>${cloudMsg?` · <span class="p-bad">${esc(cloudMsg)}</span>`:""}</p>
+    ${cloudOn()?`<p class="small">Último envío/recepción: <b>${lastCloudSave?new Date(lastCloudSave).toLocaleString("es-PE"):"—"}</b>${cloudMsg?` · <span class="p-bad">${esc(cloudMsg)}</span>`:""}${cloudPend?' · <span class="p-warn">hay cambios por subir</span>':""}</p>
+      ${adjPend?`<div class="alert bad"><div><b>${adjPend} comprobante(s) sin subir a la nube.</b> ${esc(adjErr)}</div></div>`:""}
       <div class="row"><button class="btn pri" id="cSync">Sincronizar ahora</button><button class="btn" id="cQR">Conectar el celular (código QR)</button><button class="btn" id="cOff">Desconectar este equipo</button></div>`
     :`<div class="fields"><label class="f wide">Dirección del script (termina en /exec)<input id="cUrl" class="mono" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(cloud.url)}"></label>
        <label class="f">Clave secreta<input id="cKey" type="password" autocomplete="off" value="${esc(cloud.clave)}"></label></div>
@@ -2258,7 +2408,7 @@ function vRespaldo(){
      <li>Arriba elige la función <b>autorizar</b> y toca <b>Ejecutar</b>. Google pedirá permiso para usar tu Drive: elige tu cuenta › Configuración avanzada › Ir a Nube Combustible › Permitir.</li>
      <li>Toca <b>Implementar › Nueva implementación</b>, tipo <b>Aplicación web</b>. Ejecutar como: <b>Yo</b>. Quién tiene acceso: <b>Cualquier usuario</b>. Toca <b>Implementar</b> y copia la <b>URL de la aplicación web</b>.</li>
      <li>Pega esa URL y tu clave aquí arriba y toca <b>Probar y conectar</b>.</li>
-     <li>En el celular: toca <b>Conectar el celular (código QR)</b> y escanéalo con la cámara. La app se abre ya conectada.</li>
+     <li>En el celular: toca <b>Conectar el celular (código QR)</b> y escanéalo con la cámara. La app se abre y te pide tu clave una sola vez.</li>
     </ol><p class="muted">Tus datos quedan en tu Drive, carpeta <b>ControlCombustible-Nube</b>. "Cualquier usuario" solo significa que el script responde a quien tenga la dirección <b>y</b> la clave; sin la clave no entrega nada.</p>
     <button class="btn sm" id="cCode">Copiar código del script</button></details>
    </div>
@@ -2270,21 +2420,8 @@ function vRespaldo(){
     <div class="row"><button class="btn pri" id="bFull">Copia completa (con vouchers y facturas)</button><button class="btn" id="bData">Solo datos (más liviana)</button></div></div>
    <div class="card"><h3>Restaurar copia</h3><p class="small muted">Reemplaza todos los datos de este equipo por los de la copia.</p>
     <input type="file" id="bFile" accept=".json,application/json"></div>
-   <div class="card" style="grid-column:1/-1"><h3>Carpeta de datos en la PC (opcional)</h3>
-    <p class="small muted">${window.showDirectoryPicker?"Elige una carpeta dentro de Google Drive u OneDrive. La app guardará ahí, en cada cambio, el archivo de datos y una subcarpeta <b>comprobantes</b> con tus vouchers y facturas. Así tienes copia en la nube y puedes abrir la app en otra PC con los mismos datos.":"Tu navegador no admite esta función. Usa Google Chrome o Microsoft Edge."}</p>
-    ${dirHandle?`<p class="small">Carpeta vinculada: <b>${esc(dirHandle.name)}</b>${lastFileSave?" · último guardado "+new Date(lastFileSave).toLocaleString("es-PE"):""}${fileNeedsPerm?' · <span class="p-warn">falta dar permiso en esta sesión</span>':' · <span class="p-ok">sincronizando</span>'}</p>
-      <div class="row">${fileNeedsPerm?'<button class="btn pri" id="bRecon">Conectar carpeta</button>':'<button class="btn" id="bSyncNow">Sincronizar ahora</button>'}<button class="btn" id="bLink">Cambiar carpeta</button><button class="btn" id="bUnlink">Desvincular</button></div>`
-      :`<button class="btn ${window.showDirectoryPicker?"pri":""}" id="bLink" ${window.showDirectoryPicker?"":"disabled"}>Elegir carpeta de datos</button>`}
-    <details class="small"><summary>Cómo dejarlo listo con Google Drive</summary><ol>
-     <li>Instala <b>Google Drive para computadoras</b> (gratis, 15 GB) e inicia sesión con tu cuenta de Google.</li>
-     <li>En el Explorador de Windows aparecerá la unidad <b>Google Drive</b>. Dentro de <b>Mi unidad</b> crea la carpeta <b>ControlCombustible</b>.</li>
-     <li>Copia este archivo de la app (Control_Combustible.html) a esa misma carpeta y ábrelo siempre desde ahí con Chrome o Edge.</li>
-     <li>Toca <b>Elegir carpeta de datos</b>, selecciona <b>ControlCombustible</b> y acepta el permiso de edición.</li>
-     <li>Cada vez que abras la app, si el navegador lo pide, toca <b>Conectar carpeta</b> en la barra lateral.</li>
-     <li>En otra PC: instala Drive con la misma cuenta, abre la app desde esa carpeta y elige la misma carpeta: se cargan tus datos.</li>
-    </ol><p class="muted">Evita usar la app en dos computadoras al mismo tiempo. Si eso pasa, la app te preguntará qué datos conservar.</p></details>
-   </div>
-   <div class="card"><h3>Contenido</h3><dl class="kv small"><dt>Proveedores</dt><dd>${S.proveedores.length}</dd><dt>Compras</dt><dd>${S.compras.length}</dd><dt>Depósitos</dt><dd>${S.depositos.length}</dd><dt>Facturas</dt><dd>${S.facturas.length}</dd></dl></div>
+${pinCard()}
+   <div class="card"><h3>Contenido</h3><dl class="kv small"><dt>Proveedores</dt><dd>${S.proveedores.length}</dd><dt>Compras</dt><dd>${S.compras.length}</dd><dt>Depósitos</dt><dd>${S.depositos.length}</dd><dt>Facturas</dt><dd>${S.facturas.length}</dd><dt>Ventas y salidas de GLP</dt><dd>${S.ventas.length}</dd><dt>Comprobantes en este equipo</dt><dd id="nFiles">…</dd></dl></div>
   </div>`;
 }
 bind.respaldo = v=>{
@@ -2293,7 +2430,6 @@ bind.respaldo = v=>{
   $("#bData",v).addEventListener("click",async()=>{ download(`respaldo_combustible_datos_${today()}.json`, JSON.stringify(snapshot()), "application/json"); await mark(); toast("Copia de datos descargada."); });
   $("#bFile",v).addEventListener("change",e=>{ const f=e.target.files[0]; if(!f) return;
     confirmBox(`¿Reemplazar todos los datos actuales por la copia "${f.name}"?`, async()=>{ try{ await restore(JSON.parse(await f.text())); toast("Copia restaurada."); }catch(err){ toast(err.message||"No se pudo restaurar la copia."); } }); });
-  $("#bLink",v)&&$("#bLink",v).addEventListener("click",linkFolder);
   $("#bInst",v)&&$("#bInst",v).addEventListener("click",doInstall);
   $("#cCode",v)&&$("#cCode",v).addEventListener("click",()=>copy($("#gsCode").textContent.trim()));
   $("#cSync",v)&&$("#cSync",v).addEventListener("click",async()=>{ await syncCloud(true); render(); });
@@ -2307,13 +2443,12 @@ bind.respaldo = v=>{
     try{ await cloudCall("ping"); await setCloud(url,key); toast("Conectado a tu nube."); await syncCloud(true); render(); }
     catch(err){ cloud=prev; toast("No se pudo conectar: "+(err.message||err)); e.target.disabled=false; }
   });
-  $("#bSyncNow",v)&&$("#bSyncNow",v).addEventListener("click",async()=>{ await syncFromFolder(); await writeDataFile(); toast("Sincronizado."); render(); });
-  $("#bRecon",v)&&$("#bRecon",v).addEventListener("click",reconnectFile);
-  $("#bUnlink",v)&&$("#bUnlink",v).addEventListener("click",unlinkFile);
+  bindPin(v);
+  idbKeys("files").then(k=>{ const e=$("#nFiles",v); if(e) e.textContent=k.length; }).catch(()=>{});
 };
 
 /* ============ Nube propia (Google Apps Script en la cuenta del usuario): PC ↔ celular ============ */
-let cloud={url:"",clave:""}, lastCloudSave="", cloudState="off", cloudBusy=false, cloudTimer=null, cloudMsg="";
+let cloud={url:"",clave:""}, lastCloudSave="", cloudState="off", cloudBusy=false, cloudTimer=null, cloudMsg="", cloudPend=false, cloudSeq=0, adjPend=0, adjErr="";
 const cloudOn=()=>!!(cloud.url&&cloud.clave);
 async function cloudCall(accion, extra={}){
   const r=await fetch(cloud.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({clave:cloud.clave,accion,...extra}),redirect:"follow"});
@@ -2327,18 +2462,28 @@ async function loadRemote(remote, mark){
   S.empresa=remote.empresa||{}; S.portales=remote.portales||{}; COLS.forEach(c=>S[c]=Array.isArray(remote[c])?remote[c]:[]); migrar();
   lastCloudSave=mark||remote.guardado||""; await idbPut("kv","lastCloudSave",lastCloudSave);
   localSaved=remote.guardado||""; await idbPut("kv","data",{...snapshot(), guardado:localSaved}); await idbPut("kv","localSaved",localSaved);
+  cloudPend=false; await idbPut("kv","cloudPend",false);
   paintBrand(); render();
 }
 async function cloudPush(force){
-  const snap=snapshot();
+  const seq=cloudSeq, snap=snapshot();
   const j=await cloudCall("guardar",{datos:snap, base:lastCloudSave||null, forzar:!!force});
   if(j.error==="conflicto") return "conflicto";
   lastCloudSave=j.guardado; await idbPut("kv","lastCloudSave",lastCloudSave);
-  try{ const {ids}=await cloudCall("listarAdjuntos"); const have=new Set(ids);
-    for(const id of await idbKeys("files")){ if(have.has(id)) continue; const f=await idbGet("files",id); if(!f||f.blob.size>20e6) continue;
-      await cloudCall("subirAdjunto",{id, nombre:f.name, tipo:f.type||f.blob.type, data:await blobToB64(f.blob)}); }
-  }catch(_){ }
+  if(seq===cloudSeq){ cloudPend=false; await idbPut("kv","cloudPend",false); }   /* si hubo cambios durante el envío, quedan pendientes */
+  await cloudAttachments();
   return "ok";
+}
+/* v12: sube comprobantes y CUENTA los que no se pudieron subir (antes se ignoraban sin aviso) */
+async function cloudAttachments(){
+  let pend=0, err="";
+  try{ const {ids}=await cloudCall("listarAdjuntos"); const have=new Set(ids);
+    for(const id of await idbKeys("files")){ if(have.has(id)) continue; const f=await idbGet("files",id); if(!f) continue;
+      if(f.blob.size>20e6){ pend++; err="Hay archivos de más de 20 MB: la nube no los acepta. Guárdalos con la Copia completa."; continue; }
+      try{ await cloudCall("subirAdjunto",{id, nombre:f.name, tipo:f.type||f.blob.type, data:await blobToB64(f.blob)}); }
+      catch(e){ pend++; err="No se pudieron subir algunos comprobantes: "+(e.message||e)+". Se reintentará solo."; } }
+  }catch(e){ pend=Math.max(adjPend,1); err="No se pudo revisar los comprobantes en la nube: "+(e.message||e); }
+  adjPend=pend; adjErr=err;
 }
 async function syncCloud(manual){
   if(!cloudOn() || cloudBusy) return;
@@ -2348,7 +2493,7 @@ async function syncCloud(manual){
     const {guardado:rg}=await cloudCall("meta");
     const localHas = COLS.some(c=>S[c].length) || !!S.empresa.ruc;
     const remoteChanged = rg && rg!==lastCloudSave;
-    const localChanged = localSaved && localSaved>(lastCloudSave||"") && localHas;
+    const localChanged = cloudPend && localHas;
     if(!rg){ if(localHas) await cloudPush(true); }
     else if(remoteChanged && (!localChanged || !localHas)){ const {datos}=await cloudCall("leer"); if(datos){ await loadRemote(datos, rg); if(manual||localHas) toast("Datos actualizados desde tu nube."); } }
     else if(remoteChanged && localChanged){
@@ -2359,6 +2504,7 @@ async function syncCloud(manual){
       cloudState="ok"; paintStatus(); return;
     }
     else if(localChanged){ const r=await cloudPush(false); if(r==="conflicto"){ cloudBusy=false; return syncCloud(manual); } }
+    else if(adjPend || manual) await cloudAttachments();
     cloudState="ok"; cloudMsg=""; if(manual) toast("Sincronizado con tu nube.");
   }catch(e){ cloudState="error"; cloudMsg=e.message||String(e); if(manual) toast("No se pudo sincronizar: "+cloudMsg); }
   cloudBusy=false; paintStatus();
@@ -2371,15 +2517,30 @@ async function cloudFile(id){
 async function setCloud(url,clave){
   cloud={url:url.trim(), clave:clave.trim()}; await idbPut("kv","cloud",cloud);
   lastCloudSave=""; await idbPut("kv","lastCloudSave","");
+  cloudPend=!!cloud.url && (COLS.some(c=>S[c].length) || !!S.empresa.ruc); await idbPut("kv","cloudPend",cloudPend); adjPend=0; adjErr="";
 }
 window.addEventListener("online",()=>scheduleCloud());
 setInterval(()=>{ if(document.visibilityState==="visible" && !modalOpen && !isEditing()) syncCloud(false); }, 90000);
 /* Enlace de configuración para el celular: ?nube=URL&clave=... (se borra de la barra al leerlo) */
 async function readConfigLink(){
-  try{ const q=new URLSearchParams(location.search); const sid=q.get("s"); const u=sid?`https://script.google.com/macros/s/${sid}/exec`:q.get("nube"), k=q.get("k")||q.get("clave");
-    if(u&&k&&/^https:\/\/script\.google\.com\//.test(u)){ await setCloud(u,k); history.replaceState(null,"",location.pathname+location.hash); toast("Nube conectada en este equipo. Descargando tus datos…"); return true; }
+  try{ const q=new URLSearchParams(location.search); const sid=q.get("s"); const u=sid?`https://script.google.com/macros/s/${sid}/exec`:q.get("nube");
+    if(q.has("k")||q.has("clave")||u) history.replaceState(null,"",location.pathname+location.hash);   /* borra el enlace de la barra (y cualquier clave antigua) */
+    if(u&&/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(u)){ pedirClaveNube(u); return true; }
   }catch(_){}
   return false;
+}
+/* v12: el enlace/QR solo lleva la dirección del script; la clave se escribe a mano una sola vez en el celular */
+function pedirClaveNube(url){
+  openModal(`<h2>Conectar este equipo a tu nube</h2><p class="small muted">Escribe la clave secreta de tu nube (la misma que pusiste en el script de Google). Se pide una sola vez en este equipo.</p>
+   <div class="fields"><label class="f wide">Clave secreta<input id="pkClave" type="password" autocomplete="off"></label></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="pkOk">Conectar</button></div>`, m=>{
+    const inp=$("#pkClave",m); setTimeout(()=>inp.focus(),50);
+    const go=async()=>{ const key=inp.value.trim(); if(key.length<12){ toast("La clave tiene al menos 12 caracteres."); return; }
+      $("#pkOk",m).disabled=true; const prev=cloud; cloud={url,clave:key};
+      try{ await cloudCall("ping"); await setCloud(url,key); closeModal(); toast("Nube conectada. Descargando tus datos…"); await syncCloud(true); render(); }
+      catch(err){ cloud=prev; $("#pkOk",m).disabled=false; toast("No se pudo conectar: "+(err.message||err)); } };
+    $("#pkOk",m).addEventListener("click",go); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+  });
 }
 async function showQR(){
   if(location.protocol==="file:"){
@@ -2393,8 +2554,8 @@ async function showQR(){
     return;
   }
   const sid=(cloud.url.match(/\/macros\/s\/([^/]+)\/exec/)||[])[1];
-  const link=sid?`${location.origin}${location.pathname}?s=${sid}&k=${encodeURIComponent(cloud.clave)}`:`${location.origin}${location.pathname}?nube=${encodeURIComponent(cloud.url)}&clave=${encodeURIComponent(cloud.clave)}`;
-  openModal(`<h2>Conectar el celular</h2><p class="small muted">Apunta la cámara del celular (o Google Lens) a este código; se abrirá la app ya conectada a tu nube. Si la cámara no lo lee, toca <b>Copiar</b>, envíate el enlace por WhatsApp y ábrelo en Chrome. No compartas este código: incluye tu clave.</p>
+  const link=sid?`${location.origin}${location.pathname}?s=${sid}`:`${location.origin}${location.pathname}?nube=${encodeURIComponent(cloud.url)}`;
+  openModal(`<h2>Conectar el celular</h2><p class="small muted">Apunta la cámara del celular (o Google Lens) a este código; se abrirá la app y te pedirá <b>una sola vez</b> la clave secreta de tu nube. El código ya no incluye la clave. Si la cámara no lo lee, toca <b>Copiar</b> y envíate el enlace.</p>
    <div id="qr" style="background:#fff;padding:14px;border-radius:12px;align-self:center"></div>
    <div class="copyline"><span class="mono small" style="word-break:break-all">${esc(link)}</span><button class="btn sm" id="cpLink">Copiar</button></div>
    <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Cerrar</button></div>`, async m=>{
@@ -2446,6 +2607,338 @@ function choiceBox(msg, opts){
 }
 async function copy(t){ try{ await navigator.clipboard.writeText(t); toast("Copiado."); }catch(_){ toast("No se pudo copiar; selecciona el texto a mano."); } }
 
+/* ============ v13: accesos rápidos a portales ============ */
+const PORTAL_DEF={pvo:"https://pvo.osinergmin.gob.pe/", scop:"https://pvo.osinergmin.gob.pe/", primax:"https://www.primaxsolutions.com.pe", ref:"https://www.osinergmin.gob.pe/seccion/institucional/Paginas/VisorPreciosReferencia.aspx"};
+/* La dirección genérica antigua (portada de Osinergmin) se reemplaza por la directa del PVO */
+const portalUrl=k=>{ const u=(S.portales||{})[k]; return u && !/^https?:\/\/(www\.)?osinergmin\.gob\.pe\/?$/i.test(u) ? u : PORTAL_DEF[k]; };
+function accesosHtml(){
+  const st=stockGlp(), ult=[...S.compras].filter(c=>c.estado!=="Anulada").sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)))[0];
+  const scopAb=S.compras.filter(c=>c.estado!=="Anulada").reduce((a,c)=>a+scopRes(c).abiertos.length,0);
+  const ref=ultimaRef(), A=ref?analisisOsi().filter(p=>p.est):[];
+  const a=(k,t,col)=>`<a class="qa" href="${esc(portalUrl(k))}" target="_blank" rel="noopener" style="--c:${col}">${t} <span aria-hidden="true">↗</span></a>`;
+  return `<div class="card quick"><div class="row between"><h3>Accesos rápidos</h3><button class="btn sm" id="qVoz">🎤 Dictar precios</button></div>
+   <div class="qrow">${a("pvo","PVO · Líquidos","#FFB020")}${a("scop","PVO · GLP","#3EC5FF")}${a("primax","Primax Solutions","#FF5C8A")}<a class="qa" href="#osinergmin" style="--c:#4AE3A0">Precios Osinergmin</a></div>
+   <div class="qinfo small"><span>Última compra: <b>${ult?fdate(ult.fecha)+" · "+esc(provName(ult.proveedorId)):"—"}</b></span><span>SCOP abiertos: <b>${scopAb}</b></span>${S.compras.some(c=>c.tipo==="glp")?`<span>GLP en cisternas: <b>${qty(Math.round(st.disponible))} gal</b></span>`:""}<span>Osinergmin: <b>${ref?"semana del "+fdate(ref.fecha):"sin registrar"}</b></span>
+   ${A.map(p=>`<span>${esc(shortProd(p.n))} <span class="pill ${estCls(p.est)}">${p.est}</span></span>`).join("")}</div></div>`;
+}
+
+/* ============ v13: precios de referencia de Osinergmin (semanal, lunes) ============
+   Se guardan en S.empresa.osinergmin = {semanas:[{id, fecha, v:{premium,regular,diesel,glp}, banda:{k:{li,ls}}, bandaHasta, nota, archivo}], umbral}
+   (dentro de "empresa" para que versiones anteriores de la app no los pierdan al sincronizar). */
+const REFP=[{k:"premium",n:"Gasohol Premium",ref:"Gasohol 95",u:"gal"},{k:"regular",n:"Gasohol Regular",ref:"Gasohol 90",u:"gal"},{k:"diesel",n:"Diésel B5 S-50 UV",ref:"Diésel B5 S-50",u:"gal"},{k:"glp",n:"GLP granel",ref:"GLP granel",u:"kg"}];
+const RECO={"SUBE":"Adelanta la reposición/compra antes del ajuste en planta y sugiere un ajuste gradual en surtidor.","BAJA":"Mantén el stock mínimo operativo y espera la baja en planta antes de comprar.","SE MANTIENE":"Compra estándar según tu rotación."};
+const estCls=e=>e==="SUBE"?"p-bad":e==="BAJA"?"p-ok":"p-mut";
+function prodKey(n){ const k=norm(n); return /glp/.test(k)?"glp":/diesel|b5/.test(k)?"diesel":/premium|95|97/.test(k)?"premium":/regular|90/.test(k)?"regular":null; }
+const osi=()=>{ const o=S.empresa.osinergmin||{}; return {semanas:Array.isArray(o.semanas)?o.semanas:[], umbral:o.umbral===undefined?0.5:num(o.umbral)}; };
+const semanasOrd=()=>[...osi().semanas].sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+const ultimaRef=()=>semanasOrd()[0]||null;
+function lunesDe(f){ const d=new Date(String(f).slice(0,10)+"T12:00:00"); const k=(d.getDay()+6)%7; d.setDate(d.getDate()-k); return d.toISOString().slice(0,10); }
+async function guardarOsi(semanas,extra){ await save("config","empresa",{...S.empresa, osinergmin:{...osi(), ...(extra||{}), semanas}}); }
+function analisisOsi(){
+  const W=semanasOrd(), a=W[0], b=W[1], c=W[2], U=osi().umbral;
+  return REFP.map(p=>{ const v0=a?num(a.v&&a.v[p.k]):0, v1=b?num(b.v&&b.v[p.k]):0, v2=c?num(c.v&&c.v[p.k]):0;
+    const dS=v0&&v1?v0-v1:null, dP=v0&&v1?(v0-v1)/v1*100:null, d3=v0&&v2?(v0-v2)/v2*100:null;
+    const est=dP===null?null:(U?(dP>=U?"SUBE":dP<=-U?"BAJA":"SE MANTIENE"):(dP>0?"SUBE":dP<0?"BAJA":"SE MANTIENE"));
+    return {...p, v0, v1, v2, dS, dP, d3, est, banda:a&&a.banda&&a.banda[p.k]||null, serie:[...W].reverse().slice(-8).map(w=>num(w.v&&w.v[p.k]))}; });
+}
+function mejorProv(k){ let best=null; S.proveedores.forEach(p=>(p.productos||[]).forEach(x=>{ if(prodKey(x.nombre)===k && num(x.precio)>0 && (!best||num(x.precio)<best.precio)) best={prov:p.nombre, precio:num(x.precio), act:x.actualizado||"", u:unitOf(x.nombre,x.unidad)}; })); return best; }
+const sg=(x,d=2)=>x===null?"—":(x>0?"+":"")+x.toFixed(d);
+function reporteOsiTexto(){
+  const a=ultimaRef(); if(!a) return "";
+  const L=[`PRECIOS DE REFERENCIA OSINERGMIN · semana del ${fdate(a.fecha)}`,`(ex-planta, sin impuestos; comparado con la semana anterior)`,""];
+  analisisOsi().forEach(p=>{ if(!p.v0) return;
+    L.push(`${p.n} (${p.ref}): S/ ${p.v0.toFixed(4)} por ${p.u} [${p.est||"SIN SEMANA ANTERIOR"}]${p.dS!==null?` ${sg(p.dS,4)} (${sg(p.dP)}%)`:""}${p.d3!==null?` · 3 semanas: ${sg(p.d3)}%`:""}`);
+    if(p.est) L.push(`  → ${RECO[p.est]}`); });
+  return L.join("\n");
+}
+function vOsinergmin(){
+  const W=semanasOrd(), a=W[0], A=analisisOsi(), lun=lunesDe(today()), falta=!a||a.fecha<lun, U=osi().umbral;
+  const ult3=W.slice(0,3).reverse();
+  const hayBanda=A.some(p=>p.banda&&(num(p.banda.li)||num(p.banda.ls)));
+  return `<div class="head"><div><h2>Precios de referencia Osinergmin</h2><p>Osinergmin los publica cada lunes antes del mediodía (precios ex-planta, sin impuestos). Regístralos aquí —escribiendo o dictando— y la app compara las últimas 3 semanas, marca cada producto como <b>[SUBE]</b>, <b>[SE MANTIENE]</b> o <b>[BAJA]</b> y te recomienda cuándo comprar.</p></div>
+   <div class="row"><a class="btn" href="${esc(portalUrl("ref"))}" target="_blank" rel="noopener">Abrir publicación ↗</a><button class="btn" id="osVoz">🎤 Dictar semana</button><button class="btn pri" id="osNew">${ic("plus","currentColor",16,2.5)}Registrar semana</button></div></div>
+  ${falta?`<div class="alert"><div>Aún no registras la semana del <b>${fdate(lun)}</b>.${new Date().getDay()===1&&new Date().getHours()<12?" Osinergmin publica hoy antes del mediodía.":""}</div></div>`:""}
+  ${!a?`<div class="card empty"><p>Todavía no hay semanas registradas. Abre la publicación de Osinergmin, toca <b>Registrar semana</b> y copia los 4 precios (o díctalos). Con 2 semanas ya ves si sube o baja; con 3, la tendencia.</p></div>`:`
+  <div class="grid g4">${A.map(p=>`<div class="card kpi"><div class="lab"><span>${esc(p.n)}</span><i class="dot" style="background:${pcol(p.n)}"></i></div>
+     <div class="big" style="font-size:clamp(16px,4.3vw,22px);white-space:normal">${p.v0?money4(p.v0):"—"} <span style="font-size:12px;color:var(--muted)">/${p.u}</span></div>
+     <div class="row between"><span class="pill ${estCls(p.est)}">${p.est||"Sin comparar"}</span><span class="small mono ${p.dP>0?"p-bad":p.dP<0?"p-ok":"muted"}">${p.dP===null?"":sg(p.dS,4)+" · "+sg(p.dP)+"%"}</span></div>
+     <div class="foot">${p.serie.filter(Boolean).length>1?svgSpark(p.serie,pcol(p.n)):""}</div>
+     <div class="small muted">${p.est?esc(RECO[p.est]):"Registra la semana anterior para comparar."}</div></div>`).join("")}</div>
+  <section class="card"><div class="row between"><h3>Últimas 3 semanas</h3><label class="small muted" style="display:flex;gap:8px;align-items:center">Se considera que cambia desde <select id="osU" style="width:auto">${[0,0.5,1,2].map(x=>`<option value="${x}" ${x===U?"selected":""}>${x?x+" %":"cualquier cambio"}</option>`).join("")}</select></label></div>
+   <div class="tablewrap"><table><thead><tr><th>Producto</th><th>Referencia</th>${ult3.map(w=>`<th class="n">${fdate(w.fecha)}</th>`).join("")}<th class="n">Var. S/</th><th class="n">Var. %</th><th class="n">3 semanas</th><th>Estado</th><th>Tu proveedor hoy</th></tr></thead><tbody>
+   ${A.map(p=>{ const b=mejorProv(p.k); const atras=b&&a&&b.act&&b.act<a.fecha; return `<tr><td style="white-space:nowrap"><i class="sw" style="background:${pcol(p.n)}"></i> ${esc(shortProd(p.n))}</td><td class="small muted">${esc(p.ref)} · S/ por ${p.u}</td>
+     ${ult3.map(w=>`<td class="n">${num(w.v&&w.v[p.k])?num(w.v[p.k]).toFixed(4):"—"}</td>`).join("")}
+     <td class="n ${p.dS>0?"p-bad":p.dS<0?"p-ok":""}">${p.dS===null?"—":sg(p.dS,4)}</td><td class="n ${p.dP>0?"p-bad":p.dP<0?"p-ok":""}">${p.dP===null?"—":sg(p.dP)+"%"}</td><td class="n">${p.d3===null?"—":sg(p.d3)+"%"}</td>
+     <td>${p.est?`<span class="pill ${estCls(p.est)}">[${p.est}]</span>`:"—"}</td>
+     <td class="small">${b?`${esc(b.prov)}: <b class="mono">${money4(b.precio)}</b>/${b.u} con imp. · ${fdate(b.act)}${atras&&p.est==="BAJA"?'<div class="p-ok">Tu precio es anterior a la baja: pide nueva cotización.</div>':""}${atras&&p.est==="SUBE"?'<div class="p-warn">Tu proveedor aún no actualiza: si vas a comprar, cotiza hoy.</div>':""}`:'<span class="muted">Sin precio de proveedor</span>'}</td></tr>`; }).join("")}
+   </tbody></table></div>
+   <p class="small muted">Osinergmin publica valores sin impuestos y tus proveedores con impuestos: compara la <b>variación</b>, no el monto.</p></section>
+  ${hayBanda?`<section class="card"><h3>Banda de precios (FEPC)</h3><p class="small muted">Solo aplica a los productos que Osinergmin incluye en el Fondo de Estabilización.${a.bandaHasta?` Vigente hasta el ${fdate(a.bandaHasta)}.`:""}</p><div class="tablewrap"><table><thead><tr><th>Producto</th><th class="n">Límite inferior</th><th class="n">Límite superior</th></tr></thead><tbody>${A.filter(p=>p.banda&&(num(p.banda.li)||num(p.banda.ls))).map(p=>`<tr><td>${esc(p.n)}</td><td class="n">${num(p.banda.li)?num(p.banda.li).toFixed(2):"—"}</td><td class="n">${num(p.banda.ls)?num(p.banda.ls).toFixed(2):"—"}</td></tr>`).join("")}</tbody></table></div></section>`:""}
+  <section class="card"><div class="row between"><h3>Reporte ejecutivo</h3><button class="btn sm" id="osCopy">Copiar para WhatsApp</button></div><pre class="rep">${esc(reporteOsiTexto())}</pre></section>`}
+  ${W.length?`<section class="card"><h3>Semanas registradas (${W.length})</h3><div class="tablewrap"><table><thead><tr><th>Semana</th>${REFP.map(p=>`<th class="n">${esc(shortProd(p.n))}</th>`).join("")}<th>Nota</th><th></th></tr></thead><tbody>
+   ${W.map(w=>`<tr><td>${fdate(w.fecha)}</td>${REFP.map(p=>`<td class="n">${num(w.v&&w.v[p.k])?num(w.v[p.k]).toFixed(4):"—"}</td>`).join("")}<td class="small">${esc(w.nota||"")}${w.archivo?" "+fileLink(w.archivo,"PDF"):""}</td><td><button class="btn sm" data-osw="${w.id}">Editar</button></td></tr>`).join("")}</tbody></table></div></section>`:""}`;
+}
+bind.osinergmin = v=>{
+  $("#osNew",v).addEventListener("click",()=>modalSemana({}));
+  $("#osVoz",v).addEventListener("click",()=>modalSemana({},true));
+  $$("[data-osw]",v).forEach(b=>b.addEventListener("click",()=>modalSemana(osi().semanas.find(w=>w.id===b.dataset.osw))));
+  const u=$("#osU",v); u&&u.addEventListener("change",async e=>{ await guardarOsi(osi().semanas,{umbral:num(e.target.value)}); });
+  const cp=$("#osCopy",v); cp&&cp.addEventListener("click",()=>copy(reporteOsiTexto()));
+};
+function modalSemana(w0,voz){
+  const w={id:"", fecha:lunesDe(today()), v:{}, banda:{}, bandaHasta:"", nota:"", archivo:"", ...(w0||{})}; w.v={...(w.v||{})}; w.banda={...(w.banda||{})};
+  openModal(`<h2>${w.id?"Editar":"Registrar"} precios de referencia</h2>
+   <p class="small muted">Copia de la publicación de Osinergmin los <b>precios de referencia sin impuestos</b> (usa siempre la misma columna). Líquidos en S/ por galón; GLP en S/ por kilogramo.</p>
+   <div class="row"><a class="btn sm" href="${esc(portalUrl("ref"))}" target="_blank" rel="noopener">Abrir publicación de Osinergmin ↗</a><button class="btn sm" id="swVoz" type="button">🎤 Dictar valores</button></div>
+   <form id="fsw"><div class="fields"><label class="f">Fecha de publicación (lunes)<input type="date" id="swF" value="${esc(w.fecha)}"></label>
+    ${REFP.map(p=>`<label class="f">${esc(p.ref)} (${esc(shortProd(p.n))}) · S/ por ${p.u}<input type="number" step="0.0001" min="0" class="mono" data-v="${p.k}" value="${esc(w.v[p.k]??"")}" placeholder="0.0000"><span class="small muted" data-pv="${p.k}"></span></label>`).join("")}
+    <label class="f wide">Nota (opcional)<input id="swN" value="${esc(w.nota)}"></label>
+    <label class="f">PDF de la publicación (opcional)<input type="file" id="swA" accept="application/pdf,image/*">${w.archivo?fileLink(w.archivo,"Ver guardado"):""}</label></div>
+    <details class="small"><summary><b>Banda de precios (solo si Osinergmin la fijó para tus productos)</b></summary>
+     <div class="fields" style="margin-top:8px">${REFP.map(p=>`<label class="f">${esc(shortProd(p.n))}: límite inferior<input type="number" step="0.0001" min="0" class="mono" data-bli="${p.k}" value="${esc((w.banda[p.k]||{}).li??"")}"></label><label class="f">${esc(shortProd(p.n))}: límite superior<input type="number" step="0.0001" min="0" class="mono" data-bls="${p.k}" value="${esc((w.banda[p.k]||{}).ls??"")}"></label>`).join("")}
+     <label class="f">Banda vigente hasta<input type="date" id="swBH" value="${esc(w.bandaHasta||"")}"></label></div></details></form>
+   <div class="row between">${w.id?'<button class="btn danger" id="swDel">Eliminar semana</button>':"<span></span>"}<div class="row"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="swOk">Guardar semana</button></div></div>`, m=>{
+    const prevInfo=()=>{ const f=$("#swF",m).value; const ant=semanasOrd().find(x=>x.id!==w.id && x.fecha<f);
+      REFP.forEach(p=>{ const el=$(`[data-pv="${p.k}"]`,m), x=num($(`[data-v="${p.k}"]`,m).value), y=ant?num(ant.v&&ant.v[p.k]):0;
+        el.textContent=y?`Semana anterior ${y.toFixed(4)}${x?` · ${sg(x-y,4)} (${sg((x-y)/y*100)}%)`:""}`:""; }); };
+    prevInfo(); $("#fsw",m).addEventListener("input",prevInfo);
+    const vozGo=()=>dictar("Dictar precios de referencia",'Di cada producto y su precio. Ejemplo: "premium trece veinte, regular doce ochenta, diésel doce cincuenta, GLP dos con cuarenta".',txt=>{
+      const r=parseVozReferencias(txt); let n=0; REFP.forEach(p=>{ if(r[p.k]){ $(`[data-v="${p.k}"]`,m).value=r[p.k]; n++; } }); prevInfo();
+      toast(n?`${n} precio(s) dictado(s): revísalos y toca Guardar semana.`:"No entendí los precios. Intenta de nuevo o escríbelos."); });
+    $("#swVoz",m).addEventListener("click",vozGo); if(voz) setTimeout(vozGo,200);
+    if(w.id) $("#swDel",m).addEventListener("click",()=>confirmBox(`¿Eliminar la semana del ${fdate(w.fecha)}?`,async()=>{ await guardarOsi(osi().semanas.filter(x=>x.id!==w.id)); closeModal(); toast("Semana eliminada."); }));
+    $("#swOk",m).addEventListener("click",async e=>{
+      const fecha=$("#swF",m).value; if(!fechaOk(fecha)){ toast("Indica la fecha de publicación."); return; }
+      const v={}; REFP.forEach(p=>{ const x=num($(`[data-v="${p.k}"]`,m).value); if(x>0) v[p.k]=Math.round(x*10000)/10000; });
+      if(!Object.keys(v).length){ toast("Escribe al menos un precio."); return; }
+      const banda={}; REFP.forEach(p=>{ const li=num($(`[data-bli="${p.k}"]`,m).value), ls=num($(`[data-bls="${p.k}"]`,m).value); if(li||ls) banda[p.k]={li,ls}; });
+      e.target.disabled=true;
+      try{
+        let archivo=w.archivo||""; const fl=$("#swA",m).files[0]; if(fl) archivo=await storeFile(fl);
+        const lun=lunesDe(fecha), todas=osi().semanas, rep=todas.some(x=>x.id!==w.id && lunesDe(x.fecha)===lun);
+        const otras=todas.filter(x=>x.id!==w.id && lunesDe(x.fecha)!==lun);
+        await guardarOsi([...otras,{id:w.id||genId(), fecha, v, banda, bandaHasta:$("#swBH",m).value, nota:$("#swN",m).value.trim(), archivo, creado:w.creado||new Date().toISOString()}]);
+        closeModal(); toast(rep?"Semana actualizada (reemplazó a la registrada antes).":"Semana registrada.");
+      }catch(_){ e.target.disabled=false; toast("No se pudo guardar la semana."); }
+    });
+  });
+}
+
+/* ============ v13: dictado por voz (Chrome en PC y Android; necesita internet) ============
+   Tolera errores de dictado: el texto se puede corregir antes de usarlo y todo cambio se confirma antes de guardarse. */
+const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+function dictar(titulo, ejemplo, onFinal){
+  if(!SRec){ toast("Este navegador no permite dictado por voz. Usa Google Chrome en la PC o en Android."); return; }
+  const d=document.createElement("div"); d.className="modal-bg"; d.style.zIndex=58;
+  d.innerHTML=`<div class="modal" style="width:min(540px,100%)"><h2>🎤 ${esc(titulo)}</h2><p class="small muted">${esc(ejemplo)}</p>
+    <div class="row"><span class="mic" id="dzMic"></span><b id="dzEst">Preparando el micrófono…</b></div>
+    <textarea id="dzTxt" placeholder="Aquí aparece lo que dictas. Puedes corregirlo antes de usarlo."></textarea>
+    <div class="row between"><button class="btn" id="dzRe">Dictar de nuevo</button><div class="row"><button class="btn" id="dzNo">Cancelar</button><button class="btn pri" id="dzOk">Usar este texto</button></div></div></div>`;
+  document.body.appendChild(d);
+  let rec=null, base="";
+  const est=t=>{ $("#dzEst",d).textContent=t; };
+  const start=()=>{ try{ rec&&rec.abort(); }catch(_){}
+    rec=new SRec(); rec.lang="es-PE"; rec.interimResults=true; rec.continuous=true; rec.maxAlternatives=1;
+    base=$("#dzTxt",d).value.trim(); base=base?base+" ":"";
+    rec.onresult=e=>{ let fin="", tmp=""; for(let i=0;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) fin+=r[0].transcript+" "; else tmp+=r[0].transcript; } $("#dzTxt",d).value=(base+fin+tmp).replace(/\s+/g," ").trim(); };
+    rec.onerror=e=>{ $("#dzMic",d).classList.remove("on"); est(e.error==="not-allowed"||e.error==="service-not-allowed"?"Permite el micrófono en el navegador y toca Dictar de nuevo.":e.error==="no-speech"?"No escuché nada. Toca Dictar de nuevo.":e.error==="network"?"El dictado necesita internet.":"No se pudo dictar ("+e.error+")."); };
+    rec.onend=()=>{ $("#dzMic",d).classList.remove("on"); if(/Escuchando/.test($("#dzEst",d).textContent)) est("Listo. Revisa el texto y toca Usar este texto."); };
+    rec.onstart=()=>{ $("#dzMic",d).classList.add("on"); est("Escuchando… habla ahora"); };
+    try{ rec.start(); }catch(_){ est("No se pudo iniciar el micrófono."); } };
+  const close=()=>{ try{ rec&&rec.abort(); }catch(_){} d.remove(); };
+  $("#dzRe",d).addEventListener("click",()=>{ $("#dzTxt",d).value=""; start(); });
+  $("#dzNo",d).addEventListener("click",close);
+  $("#dzOk",d).addEventListener("click",()=>{ const t=$("#dzTxt",d).value.trim(); close(); if(t) onFinal(t); else toast("No hay texto dictado."); });
+  start();
+}
+const NUMW={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiun:21,veintiuno:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100,doscientos:200,trescientos:300,cuatrocientos:400,quinientos:500,seiscientos:600,setecientos:700,ochocientos:800,novecientos:900,mil:1000};
+const VOZ_SEP=new Set(["con","punto","coma","soles","sol","nuevos","centimos","centimo","centavos","y","de","a","el","la","los","en","por","precio","precios","kilo","kilos","kg","galon","galones","esta","ahora","es","a","seria","cuesta","vale","s"]);
+const PROV_STOP=new Set(["sociedad","anonima","cerrada","empresa","corporacion","grupo","peru","peruana","combustibles","combustible","servicios","distribuidora","estacion","grifo","comercial","industrial","del","los","las"]);
+const PRODRX=[["premium",/\b(gasohol\s*)?(premium|premiun|primium|premiu|premio)\b|\bgasohol\s*(95|97|noventa\s*y\s*(cinco|siete))\b/g],
+ ["regular",/\b(gasohol\s*)?(regular|regula|regulares)\b|\bgasohol\s*(90|noventa)\b/g],
+ ["diesel",/\b(diesel|disel|dicel|diesl|petroleo)(\s*b\s*5|\s*b\s*cinco)?(\s*s\s*-?\s*50|\s*s\s*cincuenta)?(\s*uv)?\b/g],
+ ["glp",/\b(glp|g\s*l\s*p|ge\s*ele\s*pe|gas\s*licuado|gas)\b/g]];
+function lev(a,b){ if(Math.abs(a.length-b.length)>2) return 9; const d=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[b.length]; }
+/* Convierte el dictado en una lista ordenada de piezas: producto, proveedor, número o palabra */
+function vozPiezas(text, conProv){
+  let s=" "+norm(text).replace(/(\d)\s*[.,]\s*(\d)/g,"$1.$2")+" ";
+  PRODRX.forEach(([k,rx])=>{ s=s.replace(rx," zz"+k+" "); });
+  const words=s.replace(/[^a-z0-9.\s]/g," ").replace(/\.(?!\d)/g," ").split(/\s+/).filter(Boolean);
+  const provW=conProv?S.proveedores.map(p=>({id:p.id, ws:norm(p.nombre).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!PROV_STOP.has(w))})):[];
+  const out=[]; let cur=null, prevY=false;
+  const flush=()=>{ if(cur){ out.push(cur); cur=null; } };
+  for(const w of words){
+    const mk=w.match(/^zz(premium|regular|diesel|glp)$/); if(mk){ flush(); out.push({t:"prod",k:mk[1]}); prevY=false; continue; }
+    if(/^\d+(\.\d+)?$/.test(w)){ flush(); out.push({t:"num",val:parseFloat(w),str:w.split(".")[0],dstr:w.split(".")[1]||"",dec:w.includes(".")}); prevY=false; continue; }
+    if(Object.prototype.hasOwnProperty.call(NUMW,w)){ const v=NUMW[w];
+      if(cur){ const c=cur.val;
+        const can = v===1000 ? c<1000 : v>=100 ? (c>=1000&&c%1000===0) : v>=10 ? (c>=100&&c%100===0) : ((prevY&&c%10===0&&c%100>=20) || (c>=100&&c%100===0) || (prevY&&c>=20&&c%10===0));
+        if(can){ cur.val = v===1000?(c||1)*1000:c+v; cur.str=String(cur.val); prevY=false; continue; } flush(); }
+      cur={t:"num",val:v,str:String(v),dstr:"",dec:false}; prevY=false; continue; }
+    if(w==="y"&&cur){ prevY=true; continue; }
+    flush(); prevY=false;
+    if(conProv && w.length>=4 && !VOZ_SEP.has(w)){ const hit=provW.find(p=>p.ws.some(x=>x===w||(x.length>=5&&lev(x,w)<=1)||(x.length>=7&&lev(x,w)<=2))); if(hit){ out.push({t:"prov",id:hit.id}); continue; } }
+    out.push({t:"w",w});
+  }
+  flush(); return out;
+}
+/* Precio a partir de los números que siguen al producto: "doce noventa" = 12.90 · "tres con veinticinco" = 3.25 · "3.2563" */
+function vozPrecio(seq){
+  const nums=[]; let started=false;
+  for(const x of seq){ if(x.t==="w"){ if(started && !VOZ_SEP.has(x.w)) break; continue; } if(x.t!=="num") break; nums.push(x); started=true; if(x.dec) break; }
+  if(!nums.length) return null;
+  const a=nums[0]; if(a.dec) return Math.round(a.val*10000)/10000;
+  if(nums.length===1) return a.val;
+  const decs=nums.slice(1).map(n=>n.str+(n.dstr||"")).join("").slice(0,4);
+  return parseFloat(a.str+"."+decs);
+}
+function parseVozPrecios(text, fixedPid){
+  const P=vozPiezas(text,!fixedPid), res=[]; let curProv=fixedPid||null;
+  for(let i=0;i<P.length;i++){ const x=P[i];
+    if(x.t==="prov"){ curProv=x.id; continue; }
+    if(x.t!=="prod") continue;
+    let j=i+1; const seg=[]; while(j<P.length && P[j].t!=="prod" && P[j].t!=="prov"){ seg.push(P[j]); j++; }
+    const precio=vozPrecio(seg); if(precio===null) continue;
+    let pid=curProv; if(!pid){ const c=S.proveedores.filter(p=>(p.productos||[]).some(z=>prodKey(z.nombre)===x.k)); if(c.length===1) pid=c[0].id; }
+    const p=prov(pid), pr=p&&(p.productos||[]).find(z=>prodKey(z.nombre)===x.k);
+    res.push({k:x.k, proveedorId:pid||"", producto:pr?pr.nombre:(REFP.find(r=>r.k===x.k)||{}).n, precio});
+  }
+  return res;
+}
+function parseVozReferencias(text){ const r={}; parseVozPrecios(text,"__osi").forEach(x=>{ r[x.k]=x.precio; }); return r; }
+function dictarPrecios(){
+  if(!S.proveedores.length){ toast("Primero registra tus proveedores en Proveedores y precios."); return; }
+  dictar("Dictar precios de proveedores",'Di el proveedor, el producto y el precio. Ejemplo: "Primax GLP tres con veinticinco" o "Petroperú diésel doce noventa, regular trece diez, premium catorce veinte".',txt=>{
+    const items=parseVozPrecios(txt,null).filter(x=>x.precio>0);
+    if(!items.length){ toast("No entendí ningún precio. Intenta de nuevo o escríbelo en Proveedores y precios."); return; }
+    confirmarPreciosVoz(items,txt);
+  });
+}
+function confirmarPreciosVoz(items,txt){
+  const rows=items.map(x=>({...x, ok:true, modo:"con"}));
+  openModal(`<h2>Confirma los precios dictados</h2><p class="small muted">Escuché: “${esc(txt)}”. Revisa cada línea: solo se guardan las marcadas. Son precios referenciales de compra (no cambian precios de venta al público). GLP: precio por kilogramo.</p>
+   <div class="tablewrap"><table class="lines"><thead><tr><th></th><th>Proveedor</th><th>Producto</th><th class="n">Precio actual</th><th class="n">Nuevo precio</th><th>Tipo</th><th class="n">Cambio</th></tr></thead><tbody id="cvB"></tbody></table></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="cvOk">Confirmar y guardar</button></div>`, m=>{
+    const actual=r=>{ const p=prov(r.proveedorId), x=p&&(p.productos||[]).find(z=>z.nombre===r.producto); return x?num(x.precio):0; };
+    const nuevoCon=r=>{ const p=prov(r.proveedorId)||{}; return isGlp(r.producto)&&r.modo==="sin"?glpConImp(num(r.precio),num(p.percepcionPct)):num(r.precio); };
+    const paint=()=>{ $("#cvB",m).innerHTML=rows.map((r,i)=>{ const p=prov(r.proveedorId), prods=p?(p.productos||[]):[], a=actual(r), n=nuevoCon(r), d=a?(n-a)/a*100:null;
+      return `<tr><td><input type="checkbox" data-ck="${i}" ${r.ok?"checked":""} aria-label="Guardar esta línea"></td>
+       <td><select data-pv="${i}" aria-label="Proveedor">${p?"":'<option value="">— elige —</option>'}${S.proveedores.map(q=>`<option value="${q.id}" ${q.id===r.proveedorId?"selected":""}>${esc(q.nombre)}</option>`).join("")}</select></td>
+       <td><select data-pd="${i}" aria-label="Producto">${prods.length?prods.map(x=>`<option ${x.nombre===r.producto?"selected":""}>${esc(x.nombre)}</option>`).join(""):`<option>${esc(r.producto)}</option>`}</select></td>
+       <td class="n num">${a?money4(a):"—"}</td>
+       <td class="n"><input type="number" step="0.0001" min="0" data-pr="${i}" value="${esc(r.precio)}" style="width:115px" aria-label="Nuevo precio"></td>
+       <td>${isGlp(r.producto)?`<select data-md="${i}" aria-label="Tipo de precio"><option value="con" ${r.modo!=="sin"?"selected":""}>Con impuestos</option><option value="sin" ${r.modo==="sin"?"selected":""}>Sin impuestos</option></select>`:'<span class="small muted">Con impuestos</span>'}</td>
+       <td class="n ${d===null?"":Math.abs(d)>10?"p-bad":d>0?"p-warn":"p-ok"}">${d===null?"nuevo":sg(d)+"%"}${d!==null&&Math.abs(d)>10?'<div class="small">¿seguro?</div>':""}</td></tr>`; }).join("");
+      $$("[data-ck]",m).forEach(el=>el.addEventListener("change",()=>{ rows[+el.dataset.ck].ok=el.checked; }));
+      $$("[data-pv]",m).forEach(el=>el.addEventListener("change",()=>{ const r=rows[+el.dataset.pv]; r.proveedorId=el.value; const p=prov(el.value), pr=p&&(p.productos||[]).find(z=>prodKey(z.nombre)===prodKey(r.producto)); if(pr) r.producto=pr.nombre; paint(); }));
+      $$("[data-pd]",m).forEach(el=>el.addEventListener("change",()=>{ rows[+el.dataset.pd].producto=el.value; paint(); }));
+      $$("[data-pr]",m).forEach(el=>el.addEventListener("change",()=>{ rows[+el.dataset.pr].precio=num(el.value); paint(); }));
+      $$("[data-md]",m).forEach(el=>el.addEventListener("change",()=>{ rows[+el.dataset.md].modo=el.value; paint(); }));
+    };
+    paint();
+    $("#cvOk",m).addEventListener("click",async e=>{
+      const sel=rows.filter(r=>r.ok);
+      if(!sel.length){ toast("No hay líneas marcadas."); return; }
+      if(sel.some(r=>!r.proveedorId)){ toast("Elige el proveedor de cada línea marcada."); return; }
+      if(sel.some(r=>!(num(r.precio)>0))){ toast("Hay una línea marcada sin precio."); return; }
+      e.target.disabled=true; const hoy=today();
+      try{
+        for(const pid of [...new Set(sel.map(r=>r.proveedorId))]){ const p=prov(pid), productos=(p.productos||[]).map(x=>({...x})), hist=[...(p.historial||[])];
+          sel.filter(r=>r.proveedorId===pid).forEach(r=>{ const nuevo=Math.round(nuevoCon(r)*10000)/10000; let x=productos.find(z=>z.nombre===r.producto);
+            if(!x){ x={nombre:r.producto, unidad:unitOf(r.producto), precio:0, actualizado:""}; productos.push(x); }
+            if(nuevo!==num(x.precio)) hist.push({fecha:hoy, producto:x.nombre, anterior:num(x.precio), precio:nuevo}); x.precio=nuevo; x.actualizado=hoy; });
+          await upd("proveedores",pid,{productos, historial:hist.slice(-200)}); }
+        closeModal(); toast(`${sel.length} precio(s) actualizado(s).`);
+      }catch(_){ e.target.disabled=false; toast("No se pudieron guardar los precios."); }
+    });
+  });
+}
+
+/* ============ v12: PIN de acceso (propio de cada equipo; nunca se guarda en texto plano) ============ */
+let pinCfg=null, pinLocked=false, lastAct=Date.now(), hiddenAt=0, pinFails=0, pinWaitUntil=0;
+const PIN_ITER=150000;
+const pinDisponible=()=>!!(window.crypto&&crypto.subtle);
+async function pinHash(pin,salt){
+  const enc=new TextEncoder(), key=await crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(salt),iterations:PIN_ITER},key,256);
+  return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function pinCorrecto(pin){ return !!pinCfg && (await pinHash(pin,pinCfg.salt))===pinCfg.hash; }
+async function guardarPin(pin,min){ const salt=genId()+genId()+genId(); pinCfg={salt, hash:await pinHash(pin,salt), min:num(min)||5}; await idbPut("kv","pin",pinCfg); }
+async function quitarPin(){ pinCfg=null; await idbDel("kv","pin"); }
+const pinValido=p=>/^\d{4,8}$/.test(p);
+function lockApp(){
+  if(!pinCfg||pinLocked) return;
+  pinLocked=true; document.body.classList.add("locked");
+  const d=document.createElement("div"); d.id="lock";
+  d.innerHTML=`<div class="box"><div class="logo"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0E1320" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+    <h2>${esc(S.empresa.razonSocial||"Control de Combustible")}</h2><p class="muted small" style="margin:0">Escribe tu PIN para entrar</p>
+    <input id="lkPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN">
+    <button class="btn pri" id="lkOk">Entrar</button><div class="msg p-bad" id="lkMsg"></div>
+    <button class="btn ghost small" id="lkOlv">Olvidé mi PIN</button></div>`;
+  document.body.appendChild(d);
+  const inp=$("#lkPin",d); setTimeout(()=>inp.focus(),60);
+  const go=async()=>{
+    const now=Date.now(); if(now<pinWaitUntil){ $("#lkMsg",d).textContent=`Demasiados intentos. Espera ${Math.ceil((pinWaitUntil-now)/1000)} s.`; return; }
+    $("#lkOk",d).disabled=true;
+    const ok=await pinCorrecto(inp.value.trim());
+    $("#lkOk",d).disabled=false;
+    if(ok){ pinFails=0; pinWaitUntil=0; await idbPut("kv","pinFails",{n:0,until:0}); unlockApp(); return; }
+    pinFails++; if(pinFails>=5) pinWaitUntil=Date.now()+Math.min(30000*Math.pow(2,pinFails-5),15*60000);
+    await idbPut("kv","pinFails",{n:pinFails,until:pinWaitUntil});
+    inp.value=""; $("#lkMsg",d).textContent=pinFails>=5?`PIN incorrecto. Espera ${Math.ceil((pinWaitUntil-Date.now())/1000)} s para reintentar.`:`PIN incorrecto (${pinFails} de 5 intentos).`;
+  };
+  $("#lkOk",d).addEventListener("click",go); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+  $("#lkOlv",d).addEventListener("click",()=>{
+    const box=$(".box",d);
+    if(!cloudOn()){ $("#lkMsg",d).innerHTML="Sin nube conectada no se puede quitar el PIN desde aquí. Tus datos no se pierden: pide ayuda antes de borrar nada."; return; }
+    box.innerHTML=`<h2>Recuperar acceso</h2><p class="small muted" style="margin:0">Escribe la <b>clave secreta de tu nube</b> (la del script de Google). Se quitará el PIN de este equipo y podrás crear uno nuevo.</p>
+      <input id="lkCl" type="password" autocomplete="off" style="letter-spacing:normal;font-size:16px;max-width:100%"><button class="btn pri" id="lkClOk">Quitar PIN</button><div class="msg p-bad" id="lkMsg2"></div><button class="btn ghost small" id="lkBack">Volver</button>`;
+    $("#lkBack",d).addEventListener("click",()=>{ d.remove(); pinLocked=false; lockApp(); });
+    $("#lkClOk",d).addEventListener("click",async()=>{
+      const now=Date.now(); if(now<pinWaitUntil){ $("#lkMsg2",d).textContent=`Espera ${Math.ceil((pinWaitUntil-now)/1000)} s.`; return; }
+      if($("#lkCl",d).value.trim()===cloud.clave){ await quitarPin(); pinFails=0; pinWaitUntil=0; await idbPut("kv","pinFails",{n:0,until:0}); unlockApp(); location.hash="#respaldo"; toast("PIN quitado. Crea uno nuevo en Nube, seguridad y copias."); }
+      else { pinFails++; if(pinFails>=5) pinWaitUntil=Date.now()+Math.min(30000*Math.pow(2,pinFails-5),15*60000); await idbPut("kv","pinFails",{n:pinFails,until:pinWaitUntil}); $("#lkMsg2",d).textContent="La clave no coincide."; }
+    });
+  });
+}
+function unlockApp(){ pinLocked=false; lastAct=Date.now(); document.body.classList.remove("locked"); const d=$("#lock"); d&&d.remove(); render(); paintStatus(); }
+["pointerdown","keydown","touchstart","wheel"].forEach(ev=>document.addEventListener(ev,()=>{ if(!pinLocked) lastAct=Date.now(); },{passive:true}));
+setInterval(()=>{ if(pinCfg && !pinLocked && Date.now()-lastAct > pinCfg.min*60000) lockApp(); },15000);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") hiddenAt=Date.now(); else if(pinCfg && !pinLocked && hiddenAt && Date.now()-hiddenAt > pinCfg.min*60000) lockApp(); });
+
+function pinCard(){
+  const mins=[1,3,5,10,15,30];
+  if(!pinDisponible()) return `<div class="card" style="grid-column:1/-1"><h3>🔒 PIN de acceso</h3><p class="small muted">Este navegador no permite cifrar el PIN. Abre la app desde su dirección web (https) en Chrome o Edge.</p></div>`;
+  return `<div class="card" style="grid-column:1/-1;border-top:4px solid #F472B6"><div class="row between"><h3>🔒 PIN de acceso (este equipo)</h3>${pinCfg?'<span class="pill p-ok">Activo</span>':'<span class="pill p-warn">Sin PIN</span>'}</div>
+    <p class="small muted">La app pide el PIN al abrirse y se bloquea sola si no la usas. Cada equipo (PC, celular) tiene su propio PIN. Se guarda cifrado, nunca en texto plano. Si lo olvidas, se quita con la clave de tu nube.</p>
+    ${pinCfg?`<div class="fields"><label class="f">PIN actual<input id="pnAct" type="password" inputmode="numeric" maxlength="8" class="mono" autocomplete="off"></label>
+        <label class="f">PIN nuevo (si lo cambias)<input id="pnNue" type="password" inputmode="numeric" maxlength="8" class="mono" autocomplete="off"></label>
+        <label class="f">Bloquear tras<select id="pnMin">${mins.map(x=>`<option value="${x}" ${x===pinCfg.min?"selected":""}>${x} min sin uso</option>`).join("")}</select></label></div>
+       <div class="row"><button class="btn pri" id="pnSave">Guardar cambios</button><button class="btn" id="pnLock">Bloquear ahora</button><button class="btn danger" id="pnOff">Quitar PIN</button></div>`
+     :`<div class="fields"><label class="f">PIN nuevo (4 a 8 números)<input id="pnNue" type="password" inputmode="numeric" maxlength="8" class="mono" autocomplete="off"></label>
+        <label class="f">Repite el PIN<input id="pnRep" type="password" inputmode="numeric" maxlength="8" class="mono" autocomplete="off"></label>
+        <label class="f">Bloquear tras<select id="pnMin">${mins.map(x=>`<option value="${x}" ${x===5?"selected":""}>${x} min sin uso</option>`).join("")}</select></label></div>
+       <div class="row"><button class="btn pri" id="pnOn">Activar PIN</button></div>`}
+  </div>`;
+}
+function bindPin(v){
+  const on=$("#pnOn",v);
+  on&&on.addEventListener("click",async()=>{ const a=$("#pnNue",v).value.trim(), b=$("#pnRep",v).value.trim();
+    if(!pinValido(a)){ toast("El PIN debe tener de 4 a 8 números."); return; } if(a!==b){ toast("Los PIN no coinciden."); return; }
+    await guardarPin(a,$("#pnMin",v).value); toast("PIN activado en este equipo."); render(); paintStatus(); });
+  const sv=$("#pnSave",v);
+  sv&&sv.addEventListener("click",async()=>{ const act=$("#pnAct",v).value.trim(), nue=$("#pnNue",v).value.trim(), min=$("#pnMin",v).value;
+    if(!(await pinCorrecto(act))){ toast("El PIN actual no es correcto."); return; }
+    if(nue && !pinValido(nue)){ toast("El PIN nuevo debe tener de 4 a 8 números."); return; }
+    if(nue) await guardarPin(nue,min); else { pinCfg.min=num(min)||5; await idbPut("kv","pin",pinCfg); }
+    toast(nue?"PIN cambiado.":"Tiempo de bloqueo actualizado."); render(); });
+  const lk=$("#pnLock",v); lk&&lk.addEventListener("click",lockApp);
+  const off=$("#pnOff",v);
+  off&&off.addEventListener("click",async()=>{ if(!(await pinCorrecto($("#pnAct",v).value.trim()))){ toast("Escribe tu PIN actual para quitarlo."); return; }
+    confirmBox("¿Quitar el PIN de este equipo? Cualquiera que abra la app verá tus datos.",async()=>{ await quitarPin(); toast("PIN quitado."); render(); paintStatus(); }); });
+}
+
 /* Nombres de productos: Diésel B5 S-50 → Diésel B5 S-50 UV */
 function migrar(){
   const fix=n=> n==="Diésel B5 S-50" ? "Diésel B5 S-50 UV" : n;
@@ -2477,18 +2970,23 @@ render();
 (async()=>{
   try{
     idb=await openIDB();
+    pinCfg=(await idbGet("kv","pin"))||null;
+    if(pinCfg){ const pf=(await idbGet("kv","pinFails"))||{}; pinFails=num(pf.n); pinWaitUntil=num(pf.until); lockApp(); }
     const d=await idbGet("kv","data");
     if(!d){ Object.assign(S.empresa,{unidadesMigradas:true, glpKgV6:true, glpPrecioV7:true}); }
     if(d){ S.empresa=d.empresa||{}; S.portales=d.portales||{}; COLS.forEach(c=>S[c]=Array.isArray(d[c])?d[c]:[]); if(migrar()) setTimeout(()=>persist().catch(()=>{}),0); }
     lastBackup=(await idbGet("kv","lastBackup"))||"";
-    dirHandle=(await idbGet("kv","dirHandle"))||null;
-    lastFileSave=(await idbGet("kv","lastFileSave"))||""; localSaved=(await idbGet("kv","localSaved"))||"";
-    if(dirHandle){ fileNeedsPerm=!(await hasPerm()); if(!fileNeedsPerm) syncFromFolder(); }
+    localSaved=(await idbGet("kv","localSaved"))||"";
     cloud=(await idbGet("kv","cloud"))||{url:"",clave:""}; lastCloudSave=(await idbGet("kv","lastCloudSave"))||"";
-    await readConfigLink();
+    const cp=await idbGet("kv","cloudPend");   /* primera vez en v12: se usa el criterio anterior una sola vez */
+    cloudPend = cp===undefined ? !!(cloudOn() && localSaved && localSaved>(lastCloudSave||"")) : !!cp;
+    if(cp===undefined) await idbPut("kv","cloudPend",cloudPend);
+    if(pinLocked){ const q=location.search; if(q){ const t=setInterval(()=>{ if(!pinLocked){ clearInterval(t); readConfigLink(); } },500); } }
+    else await readConfigLink();
     if(cloudOn()) syncCloud(false);
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
     paintBrand(); render(); paintStatus();
+    const lh=$("#lock h2"); if(lh) lh.textContent=S.empresa.razonSocial||"Control de Combustible";
   }catch(e){ $("#dbStatus").textContent="Este navegador no permite guardar datos (¿modo incógnito?). Usa Chrome o Edge normal."; }
 })();
 </script>
